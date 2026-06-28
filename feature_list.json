@@ -1,0 +1,137 @@
+{
+  "project": "易名堂 (Yi Ming Tang)",
+  "version": "0.1.0",
+  "stack": {
+    "framework": "Next.js 15 (App Router)",
+    "language": "TypeScript",
+    "styling": "Tailwind CSS",
+    "components": "Radix UI primitives + custom",
+    "icons": "Lucide React",
+    "animation": "CSS keyframes + Framer Motion (planned)"
+  },
+  "features": {
+    "done": [
+      {
+        "id": "F001",
+        "name": "首页",
+        "path": "app/page.tsx",
+        "status": "complete",
+        "description": "Hero, 分类网格, 热门名字轮播, testimonials, blog preview, CTA"
+      },
+      {
+        "id": "F002",
+        "name": "起名生成页",
+        "path": "app/naming/[type]/page.tsx",
+        "status": "complete",
+        "description": "左侧表单 + 右侧结果列表, 过滤排序, 换一批"
+      },
+      {
+        "id": "F003",
+        "name": "起名表单组件",
+        "path": "components/naming-form.tsx",
+        "status": "complete",
+        "description": "姓氏选择, 性别, 八字, 关键词, 字数, 风格"
+      },
+      {
+        "id": "F004",
+        "name": "名字卡片组件",
+        "path": "components/name-card.tsx",
+        "status": "complete",
+        "description": "评分环, 卦象SVG, 五行标签, 展开详细解析"
+      },
+      {
+        "id": "F005",
+        "name": "测名打分页",
+        "path": "app/test/page.tsx",
+        "status": "complete",
+        "description": "输入测试, 综合评分, 多维度分析, 五行分布, 卦象解读"
+      },
+      {
+        "id": "F006",
+        "name": "工具箱",
+        "path": "app/tools/page.tsx",
+        "status": "complete",
+        "description": "64卦速查, 五行参考"
+      },
+      {
+        "id": "F007",
+        "name": "知识博客",
+        "path": "app/blog/page.tsx",
+        "status": "complete",
+        "description": "文章列表, 标签过滤"
+      },
+      {
+        "id": "F008",
+        "name": "VIP定价页",
+        "path": "app/vip/page.tsx",
+        "status": "complete",
+        "description": "三档套餐, FAQ"
+      },
+      {
+        "id": "F009",
+        "name": "响应式导航",
+        "path": "components/navigation.tsx",
+        "status": "complete",
+        "description": "桌面nav, 移动端drawer, 底部tab bar"
+      },
+      {
+        "id": "F010",
+        "name": "卦象SVG组件",
+        "path": "components/hexagram-svg.tsx",
+        "status": "complete",
+        "description": "HexagramSVG, YinYangSVG, ScoreRing"
+      },
+      {
+        "id": "F011",
+        "name": "PWA Manifest",
+        "path": "public/manifest.json",
+        "status": "complete",
+        "description": "可安装PWA配置"
+      }
+    ],
+    "planned": [
+      {
+        "id": "F012",
+        "name": "用户认证",
+        "status": "planned",
+        "description": "Auth.js集成, 登录/注册, Google/微信OAuth"
+      },
+      {
+        "id": "F013",
+        "name": "收藏夹系统",
+        "status": "planned",
+        "description": "保存名字, 历史记录, 导出"
+      },
+      {
+        "id": "F014",
+        "name": "真实AI集成",
+        "status": "planned",
+        "description": "接入Claude API生成个性化起名解释"
+      },
+      {
+        "id": "F015",
+        "name": "博客详情页",
+        "status": "planned",
+        "description": "MDX支持, 完整文章内容"
+      },
+      {
+        "id": "F016",
+        "name": "Service Worker",
+        "status": "planned",
+        "description": "Workbox离线缓存, Next-PWA集成"
+      },
+      {
+        "id": "F017",
+        "name": "支付集成",
+        "status": "planned",
+        "description": "VIP订阅支付, 微信支付/支付宝"
+      },
+      {
+        "id": "F018",
+        "name": "微信分享",
+        "status": "planned",
+        "description": "JSSDK集成, 自定义分享卡片"
+      }
+    ]
+  }
+}
