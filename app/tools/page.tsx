@@ -2,6 +2,7 @@ import { Navigation } from "@/components/navigation";
 import { Footer } from "@/components/footer";
 import { HexagramSVG } from "@/components/hexagram-svg";
 import { HEXAGRAMS, FIVE_ELEMENTS } from "@/lib/hexagrams";
+import { cn } from "@/lib/utils";
 import Link from "next/link";
 import type { Metadata } from "next";
 
@@ -101,6 +102,3 @@ export default function ToolsPage() {
   );
 }
 
-function cn(...classes: (string | false | undefined | null)[]) {
-  return classes.filter(Boolean).join(" ");
-}

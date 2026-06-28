@@ -47,10 +47,11 @@ export default function NamingPage({ params }: { params: Promise<{ type: string 
     setFormParams(params);
     try {
       const data = await generateNames(type, {
-        surname:  params.surname || urlQuery,
-        gender:   params.gender,
-        keywords: params.keywords,
-        style:    params.style,
+        surname:   params.surname || urlQuery,
+        gender:    params.gender,
+        birthDate: params.birthDate,
+        keywords:  params.keywords,
+        style:     params.style,
       });
       setResults(data);
       setGenerated(true);

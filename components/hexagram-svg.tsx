@@ -1,10 +1,10 @@
 "use client";
 
 import { cn } from "@/lib/utils";
-import type { Hexagram } from "@/lib/hexagrams";
+import type { HexagramData } from "@/lib/zhouyi/hexagrams-data";
 
 interface HexagramSVGProps {
-  hexagram: Hexagram;
+  hexagram: HexagramData;
   size?: number;
   className?: string;
   animated?: boolean;
@@ -53,12 +53,12 @@ export function HexagramSVG({
           opacity="0.15"
         />
 
-        {/* Hexagram lines — bottom to top */}
-        {hexagram.lines.map((yang, i) => {
-          const y = startY + (5 - i) * (lineH + gap);
+        {/* Hexagram lines — bottom to top (binary bit 0 = bottom) */}
+        {Array.from({ length: 6 }, (_, i) => {
+          const yang  = hexagram.binary[i] === "1"; // bit i = line i from bottom
+          const y     = startY + (5 - i) * (lineH + gap);
           const delay = animated ? `${i * 0.08}s` : "0s";
           return yang ? (
-            /* Yang line — solid */
             <rect
               key={i}
               x={x}
@@ -70,7 +70,6 @@ export function HexagramSVG({
               style={animated ? { animation: `fadeIn 0.4s ${delay} both` } : undefined}
             />
           ) : (
-            /* Yin line — broken */
             <g key={i} style={animated ? { animation: `fadeIn 0.4s ${delay} both` } : undefined}>
               <rect x={x} y={y} width={w * 0.42} height={lineH} rx={lineH / 2} fill="#1a1a1a" />
               <rect x={x + w * 0.58} y={y} width={w * 0.42} height={lineH} rx={lineH / 2} fill="#1a1a1a" />

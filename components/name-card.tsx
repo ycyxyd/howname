@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Copy, Heart, Share2, ChevronDown, ChevronUp, Check } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { HexagramSVG, ScoreRing } from "./hexagram-svg";
-import { FIVE_ELEMENTS } from "@/lib/hexagrams";
+import { FIVE_ELEMENTS } from "@/lib/zhouyi";
 import type { NameResult } from "@/lib/naming";
 
 interface NameCardProps {
@@ -146,6 +146,39 @@ export function NameCard({ result, index, onSave, saved = false }: NameCardProps
               <p className="text-xs text-ink-500">{result.hexagram.image}</p>
             </div>
           </div>
+
+          {/* Score breakdown */}
+          {result.breakdown && result.breakdown.length > 0 && (
+            <div>
+              <div className="text-xs font-semibold text-ink-600 mb-2">评分明细</div>
+              <div className="space-y-2">
+                {result.breakdown.map((d) => (
+                  <div key={d.label}>
+                    <div className="flex justify-between text-xs mb-0.5">
+                      <span className="text-ink-600 font-medium">{d.label}</span>
+                      <span className={cn(
+                        "font-bold",
+                        d.score / d.max >= 0.85 ? "text-gold-500" :
+                        d.score / d.max >= 0.65 ? "text-green-600" : "text-yellow-600"
+                      )}>{d.score}/{d.max}</span>
+                    </div>
+                    <div className="h-1.5 bg-gray-100 rounded-full overflow-hidden">
+                      <div
+                        className={cn(
+                          "h-full rounded-full",
+                          d.score / d.max >= 0.85 ? "bg-gradient-to-r from-gold-300 to-gold-500" :
+                          d.score / d.max >= 0.65 ? "bg-gradient-to-r from-green-400 to-emerald-500" :
+                          "bg-gradient-to-r from-yellow-400 to-orange-400"
+                        )}
+                        style={{ width: `${(d.score / d.max) * 100}%` }}
+                      />
+                    </div>
+                    <p className="text-[10px] text-ink-400 mt-0.5">{d.detail}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
 
           {/* Five elements analysis */}
           <div>
