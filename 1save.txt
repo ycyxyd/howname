@@ -1,0 +1,2150 @@
+╭─── Claude Code v2.1.195 ─────────────────────────────────────────────────────╮
+│                                                    │ Tips for getting        │
+│                 Welcome back Dong!                 │ started                 │
+│                                                    │ √ Run /init to create … │
+│                       ▐▛███▜▌                      │ ─────────────────────── │
+│                      ▝▜█████▛▘                     │ What's new              │
+│                        ▘▘ ▝▝                       │ Added `CLAUDE_CODE_DIS… │
+│ Sonnet 4.6 · Claude Pro · dongyanginfo@gmail.com's │ Fixed hook matchers wi… │
+│ Organization                                       │ Fixed voice dictation … │
+│            D:\testProejekt\apps\howname            │ /release-notes for more │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+
+> /design-login                                                                 
+  ⎿  Design-system access authorized.
+
+● Unknown command: /design
+
+● Args from unknown skill: 你是一个专业UI/UX设计师和前端架构师，设计一个
+  响应式、自适应、周易主题的起名网站“易名堂”（或类似中文名）。网站核心是
+  基于周易/易经的智能起名系统，支持给孩子/宝宝、公司、店铺、网站起名。必
+  须参考zyqmw.com、mzi8.com、meimingteng.com的成功元素：简洁表单、丰富解
+  析、周易卦象、文化寓意、打分系统、知识内容。
+
+  **技术要求**：
+  - 纯现代前端：Next.js 15+ (App Router) + TypeScript + Tailwind CSS + 
+  shadcn/ui + Lucide icons。
+  - 完全响应式（移动优先，PWA-ready）：添加 manifest.json、service 
+  worker（Workbox或Next-PWA），支持离线、安装为APP、微信小程序兼容。
+  - 可访问性（ARIA）、SEO友好（Next metadata）、性能优化（lazy 
+  load、image optimization）。
+  - Harness Engineering基础：项目结构清晰（/app, /components, /lib, 
+  /skills, AGENTS.md, CLAUDE.md, feature_list.json, 
+  plans/目录），便于Claude Code迭代。使用skills注入上下文、验证循环。
+
+  **整体视觉**：
+  - 传统中式优雅 + 
+  现代简洁：主色红(#c8102e)/金(#d4af37)/墨黑/米白。字体：系统中文 + 
+  serif标题。
+  - 图标：卦象（乾坤等）、阴阳、五行元素、毛笔/印章。
+  - 布局：固定顶部nav，响应式网格，卡片阴影，平滑动画（framer-motion）。
+
+  **页面结构与元素（所有页面）**：
+  1. **首页**：
+     - Hero: 大标题“周易智慧 · 
+  智能起名”，副标题，搜索/快速表单（姓氏+类型下拉）。
+     - 分类卡片网格（4-6个）：宝宝起名、公司起名、店铺起名、网站起名、姓
+  名测试。
+     - 热门名字轮播 + 周易精选。
+     - 成功案例/用户反馈 testimonial。
+     - 知识模块链接 + footer。
+
+  2. **起名生成页 (/naming/[type])**：
+     - 左侧/顶部表单：姓氏（输入+常见姓下拉）、性别/类型、出生日期时间（
+  八字）、地点、行业/业务、期望关键词（多选/输入）、字数、风格偏好。
+     - 生成按钮（加载动画，模拟AI计算卦象）。
+     - 右侧/下方结果：10-20个名字列表（卡片：名字 + 打分 + 
+  简析）。点击展开详情模态（完整周易解读、卦象SVG、五行分析、诗词出处、
+  寓意、笔画、吉凶建议）。
+     - 过滤/排序（打分、五行、字数）、“换一批”、保存/分享。
+
+  3. **测试打分页 (/test)**：类似表单 + 详细报告页面（PDF导出模拟）。
+
+  4. **其他页**：工具箱（字典/计算器）、博客列表+详情、VIP/定价、关于。
+
+  **所有必需元素**：
+  - 导航：Home、起名、测试、工具、博客、VIP。
+  - 用户系统：登录/注册（模拟或Auth.js）、收藏夹、订单历史。
+  - 周易特色：每结果关联64卦之一，可视化（Canvas/SVG）、易经原文引用。
+  - 交互：实时验证表单、AI生成提示、复制名字、微信分享。
+  - 无障碍/移动：触摸友好、大按钮、底部tab（移动）。
+  - Footer：备案、友情链接、联系。
+
+  输出完整设计规范（Figma-like描述）、组件库列表、页面 wireframe 
+  文本描述、颜色/typography系统、PWA配置建议，以及可直接用于Claude 
+  Code的初始项目结构（文件夹+关键文件描述）。确保文化尊重、积极正面，避
+  免迷信表述（强调“智慧参考”）。
+
+> /frontend-design                                                              
+你是一个专业UI/UX设计师和前端架构师，设计一个响应式、自适应、周易主题的起名网站 
+“易名堂”（或类似中文名）。网站核心是基于周易/易经的智能起名系统，支持给孩子/宝  
+宝、公司、店铺、网站起名。必须参考zyqmw.com、mzi8.com、meimingteng.com的成功元  
+素：简洁表单、丰富解析、周易卦象、文化寓意、打分系统、知识内容。                
+                                                                                
+**技术要求**：                                                                  
+- 纯现代前端：Next.js 15+ (App Router) + TypeScript + Tailwind CSS + shadcn/ui  
++ Lucide icons。                                                                
+- 完全响应式（移动优先，PWA-ready）：添加 manifest.json、service                
+worker（Workbox或Next-PWA），支持离线、安装为APP、微信小程序兼容。              
+- 可访问性（ARIA）、SEO友好（Next metadata）、性能优化（lazy load、image        
+optimization）。                                                                
+- Harness Engineering基础：项目结构清晰（/app, /components, /lib, /skills,      
+AGENTS.md, CLAUDE.md, feature_list.json, plans/目录），便于Claude               
+Code迭代。使用skills注入上下文、验证循环。                                      
+                                                                                
+**整体视觉**：                                                                  
+- 传统中式优雅 +                                                                
+现代简洁：主色红(#c8102e)/金(#d4af37)/墨黑/米白。字体：系统中文 + serif标题。   
+- 图标：卦象（乾坤等）、阴阳、五行元素、毛笔/印章。                             
+- 布局：固定顶部nav，响应式网格，卡片阴影，平滑动画（framer-motion）。          
+                                                                                
+**页面结构与元素（所有页面）**：                                                
+1. **首页**：                                                                   
+   - Hero: 大标题“周易智慧 ·                                                    
+智能起名”，副标题，搜索/快速表单（姓氏+类型下拉）。                             
+   - 分类卡片网格（4-6个）：宝宝起名、公司起名、店铺起名、网站起名、姓名测试。  
+   - 热门名字轮播 + 周易精选。                                                  
+   - 成功案例/用户反馈 testimonial。                                            
+   - 知识模块链接 + footer。                                                    
+                                                                                
+2. **起名生成页 (/naming/[type])**：                                            
+   - 左侧/顶部表单：姓氏（输入+常见姓下拉）、性别/类型、出生日期时间（八字）、  
+地点、行业/业务、期望关键词（多选/输入）、字数、风格偏好。                      
+   - 生成按钮（加载动画，模拟AI计算卦象）。                                     
+   - 右侧/下方结果：10-20个名字列表（卡片：名字 + 打分 + 简析）。点击展开详情模 
+态（完整周易解读、卦象SVG、五行分析、诗词出处、寓意、笔画、吉凶建议）。         
+   - 过滤/排序（打分、五行、字数）、“换一批”、保存/分享。                       
+                                                                                
+3. **测试打分页 (/test)**：类似表单 + 详细报告页面（PDF导出模拟）。             
+                                                                                
+4. **其他页**：工具箱（字典/计算器）、博客列表+详情、VIP/定价、关于。           
+                                                                                
+**所有必需元素**：                                                              
+- 导航：Home、起名、测试、工具、博客、VIP。                                     
+- 用户系统：登录/注册（模拟或Auth.js）、收藏夹、订单历史。                      
+- 周易特色：每结果关联64卦之一，可视化（Canvas/SVG）、易经原文引用。            
+- 交互：实时验证表单、AI生成提示、复制名字、微信分享。                          
+- 无障碍/移动：触摸友好、大按钮、底部tab（移动）。                              
+- Footer：备案、友情链接、联系。                                                
+                                                                                
+输出完整设计规范（Figma-like描述）、组件库列表、页面 wireframe                  
+文本描述、颜色/typography系统、PWA配置建议，以及可直接用于Claude                
+Code的初始项目结构（文件夹+关键文件描述）。确保文化尊重、积极正面，避免迷信表述 
+（强调“智慧参考”）。                                                            
+
+● Let me check the current state of the directory before building.
+
+  Listed 1 directory, ran 1 shell command (ctrl+o to expand)
+
+● Empty directory. I'll build the complete "易名堂" project from scratch. This
+  will take a moment — creating all project files now.
+
+● Write(package.json)
+  ⎿  Wrote 43 lines to package.json
+       1 {
+       2   "name": "yi-ming-tang",
+       3   "version": "0.1.0",
+       4   "private": true,
+       5   "scripts": {
+       6     "dev": "next dev",
+       7     "build": "next build",
+       8     "start": "next start",
+       9     "lint": "next lint"
+      10   },
+     … +33 lines (ctrl+o to expand)
+
+● Write(next.config.ts)
+  ⎿  Wrote 21 lines to next.config.ts
+       1 import type { NextConfig } from "next";
+       2 
+       3 const nextConfig: NextConfig = {
+       4   experimental: {
+       5     optimizeCss: true,
+       6   },
+       7   images: {
+       8     formats: ["image/avif", "image/webp"],
+       9   },
+      10   headers: async () => [
+     … +11 lines (ctrl+o to expand)
+
+● Write(tsconfig.json)
+  ⎿  Wrote 22 lines to tsconfig.json
+       1 {
+       2   "compilerOptions": {
+       3     "lib": ["dom", "dom.iterable", "esnext"],
+       4     "allowJs": true,
+       5     "skipLibCheck": true,
+       6     "strict": true,
+       7     "noEmit": true,
+       8     "esModuleInterop": true,
+       9     "module": "esnext",
+      10     "moduleResolution": "bundler",
+     … +13 lines (ctrl+o to expand)
+
+● Write(tailwind.config.ts)
+  ⎿  Wrote 106 lines to tailwind.config.ts
+       1 import type { Config } from "tailwindcss";
+       2 
+       3 export default {
+       4   content: [
+       5     "./app/**/*.{ts,tsx}",
+       6     "./components/**/*.{ts,tsx}",
+       7     "./lib/**/*.{ts,tsx}",
+       8   ],
+       9   theme: {
+      10     extend: {
+     … +108 lines (ctrl+o to expand)
+
+● Write(postcss.config.mjs)
+  ⎿  Wrote 7 lines to postcss.config.mjs
+      1 const config = {
+      2   plugins: {
+      3     tailwindcss: {},
+      4     autoprefixer: {},
+      5   },
+      6 };
+      7 export default config;
+
+● Now the core library files:
+
+● Write(lib\utils.ts)
+  ⎿  Wrote 21 lines to lib\utils.ts
+       1 import { clsx, type ClassValue } from "clsx";
+       2 import { twMerge } from "tailwind-merge";
+       3 
+       4 export function cn(...inputs: ClassValue[]) {
+       5   return twMerge(clsx(inputs));
+       6 }
+       7 
+       8 export function randomInt(min: number, max: number) {
+       9   return Math.floor(Math.random() * (max - min + 1)) + min;
+      10 }
+     … +11 lines (ctrl+o to expand)
+
+● Write(lib\hexagrams.ts)
+  ⎿  Wrote 144 lines to lib\hexagrams.ts
+       1 export interface Hexagram {
+       2   id: number;
+       3   name: string;
+       4   pinyin: string;
+       5   symbol: string;
+         =yang, bottom→top
+       7   upper: string;
+       8   lower: string;
+       9   judgment: string;
+      10   image: string;
+     … +140 lines (ctrl+o to expand)
+
+● Write(lib\naming.ts)
+  ⎿  Wrote 134 lines to lib\naming.ts
+       1 import { HEXAGRAMS, getRandomHexagram } from "./hexagrams";
+       2 import type { Hexagram } from "./hexagrams";
+       3 
+       4 export type NamingType = "baby" | "company" | "shop" | "website"
+          | "test";
+       6 export interface NameResult {
+       7   id: string;
+       8   name: string;
+       9   pinyin: string;
+      10   score: number;
+     … +170 lines (ctrl+o to expand)
+
+● Now the global CSS and root layout:
+
+● Write(app\globals.css)
+  ⎿  Wrote 158 lines to app\globals.css
+       1 @import url('https://fonts.googleapis.com/css2?family=Noto+Serif
+         +SC:wght@300;400;500;600;700;900&display=swap');
+       2 
+       3 @tailwind base;
+       4 @tailwind components;
+       6 
+       7 :root {
+       8   --vermilion: #c8102e;
+       9   --gold: #d4af37;
+      10   --ink: #1a1a1a;
+     … +162 lines (ctrl+o to expand)
+
+● Write(app\layout.tsx)
+  ⎿  Wrote 52 lines to app\layout.tsx
+       1 import type { Metadata, Viewport } from "next";
+       2 import "./globals.css";
+       4 export const metadata: Metadata = {
+       5   title: {
+       6     default: "易名堂 · 周易智慧起名",
+       8   },
+       9   description: "易名堂 — 融合周易智慧与现代文化的专业起名平台。
+         宝宝起名、公司命名、店铺取名、网站命名，基于易经八卦、五行理论，
+      10   keywords: ["起名", "周易", "易经", "宝宝起名", "公司起名", "八
+         字", "五行", "姓名测试"],
+     … +46 lines (ctrl+o to expand)
+
+● Now the key components:
+
+● Write(components\hexagram-svg.tsx)
+  ⎿  Wrote 148 lines to components\hexagram-svg.tsx
+       1 "use client";
+       2 
+       3 import { cn } from "@/lib/utils";
+       4 import type { Hexagram } from "@/lib/hexagrams";
+       5 
+       6 interface HexagramSVGProps {
+       7   hexagram: Hexagram;
+       8   size?: number;
+       9   className?: string;
+      10   animated?: boolean;
+     … +150 lines (ctrl+o to expand)
+
+● Write(components\navigation.tsx)
+  ⎿  Wrote 214 lines to components\navigation.tsx
+       1 "use client";
+       2 
+       3 import Link from "next/link";
+       4 import { usePathname } from "next/navigation";
+       5 import { useState, useEffect } from "react";
+         react";
+       7 import { cn } from "@/lib/utils";
+       8 import { YinYangSVG } from "./hexagram-svg";
+       9 
+      10 const NAV_ITEMS = [
+     … +249 lines (ctrl+o to expand)
+
+● Write(components\footer.tsx)  ⎿  Wrote 114 lines to components\footer.tsx
+       1 import Link from "next/link";
+       2 import { YinYangSVG } from "./hexagram-svg";
+       3 
+       4 const LINKS = {
+       5   起名服务: [
+       6     { href: "/naming/baby",    label: "宝宝起名" },
+       7     { href: "/naming/company", label: "公司起名" },
+       8     { href: "/naming/shop",    label: "店铺取名" },
+       9     { href: "/naming/website", label: "网站命名" },
+      10   ],
+     … +124 lines (ctrl+o to expand)
+
+● Write(components\name-card.tsx)
+  ⎿  Wrote 191 lines to components\name-card.tsx
+       1 "use client";
+       2 
+       3 import { useState } from "react";
+       4 import { Copy, Heart, Share2, ChevronDown, ChevronUp, Check } fr
+         om "lucide-react";
+       6 import { HexagramSVG, ScoreRing } from "./hexagram-svg";
+       7 import { FIVE_ELEMENTS } from "@/lib/hexagrams";
+       8 import type { NameResult } from "@/lib/naming";
+       9 
+      10 interface NameCardProps {
+     … +228 lines (ctrl+o to expand)
+
+● Write(components\naming-form.tsx)
+  ⎿  Wrote 321 lines to components\naming-form.tsx
+       1 "use client";
+       2 
+       3 import { useState } from "react";
+       4 import { Sparkles, Loader2, User, Building2, Store, Globe } from
+          "lucide-react";
+       6 import type { NamingType } from "@/lib/naming";
+       7 
+       8 const COMMON_SURNAMES = [
+       9   "王","李","张","刘","陈","杨","黄","赵","吴","周",
+      10   "徐","孙","马","朱","胡","郭","何","高","林","郑",
+     … +376 lines (ctrl+o to expand)
+
+● Now the homepage — the centerpiece:
+
+● Write(app\page.tsx)
+  ⎿  Wrote 602 lines to app\page.tsx
+       1 "use client";
+       2 
+       3 import Link from "next/link";
+       4 import { useState, useEffect, useRef } from "react";
+       5 import {
+       6   ChevronRight, Sparkles, Star, Users, Award, BookOpen,
+       7   Baby, Building2, Store, Globe, CheckCircle2, ArrowRight, Quote
+       8 } from "lucide-react";
+       9 import { Navigation } from "@/components/navigation";
+      10 import { Footer } from "@/components/footer";
+     … +735 lines (ctrl+o to expand)
+
+● Now the naming generator page:
+
+● Write(app\naming\[type]\page.tsx)
+  ⎿  Wrote 238 lines to app\naming\[type]\page.tsx
+       1 "use client";
+       2 
+       3 import { use, useState, useEffect } from "react";
+       4 import { useSearchParams } from "next/navigation";
+       5 import {
+       7 } from "lucide-react";
+       8 import { Navigation } from "@/components/navigation";
+       9 import { Footer } from "@/components/footer";
+      10 import { NamingForm, type FormParams } from "@/components/naming
+         -form";
+     … +277 lines (ctrl+o to expand)
+
+● Write(app\test\page.tsx)
+  ⎿  Wrote 290 lines to app\test\page.tsx
+      1 "use client";
+      2 
+      3 import { useState } from "react";
+      4 import { FileText, Download, RefreshCw, CheckCircle2, AlertCircle
+         } from "lucide-react";
+      6 import { Footer } from "@/components/footer";
+      7 import { HexagramSVG, ScoreRing } from "@/components/hexagram-svg
+        ";
+      8 import { HEXAGRAMS, FIVE_ELEMENTS } from "@/lib/hexagrams";
+      9 import { cn } from "@/lib/utils";
+     … +362 lines (ctrl+o to expand)
+
+● Write(app\tools\page.tsx)
+  ⎿  Wrote 106 lines to app\tools\page.tsx
+       1 import { Navigation } from "@/components/navigation";
+       2 import { Footer } from "@/components/footer";
+       3 import { HexagramSVG } from "@/components/hexagram-svg";
+       4 import { HEXAGRAMS, FIVE_ELEMENTS } from "@/lib/hexagrams";
+       5 import Link from "next/link";
+       6 import type { Metadata } from "next";
+       7 
+       8 export const metadata: Metadata = { title: "工具箱" };
+       9 
+      10 const TOOLS = [
+     … +120 lines (ctrl+o to expand)
+
+● Write(app\blog\page.tsx)
+  ⎿  Wrote 141 lines to app\blog\page.tsx
+       1 import { Navigation } from "@/components/navigation";
+       2 import { Footer } from "@/components/footer";
+       3 import Link from "next/link";
+       4 import type { Metadata } from "next";
+       5 
+       6 export const metadata: Metadata = { title: "周易起名知识" };
+       7 
+       8 const POSTS = [
+       9   {
+      10     slug: "wuxing-basics",
+     … +163 lines (ctrl+o to expand)
+
+● Write(app\vip\page.tsx)
+  ⎿  Wrote 159 lines to app\vip\page.tsx
+       1 import { Navigation } from "@/components/navigation";
+       2 import { Footer } from "@/components/footer";
+       3 import { CheckCircle2, Star, Zap, Crown } from "lucide-react";
+       4 import type { Metadata } from "next";
+       5 
+       6 export const metadata: Metadata = { title: "VIP服务" };
+       7 
+       8 const PLANS = [
+       9   {
+      10     icon: Star,
+     … +180 lines (ctrl+o to expand)
+
+● Write(public\manifest.json)
+  ⎿  Wrote 21 lines to public\manifest.json
+       1 {
+       2   "name": "易名堂 - 周易智慧起名",
+       3   "short_name": "易名堂",
+       4   "description": "融合周易智慧与现代文化的专业起名平台",
+       5   "start_url": "/",
+       6   "display": "standalone",
+       7   "background_color": "#faf8f3",
+       8   "theme_color": "#c8102e",
+       9   "orientation": "portrait-primary",
+      10   "lang": "zh-CN",
+     … +16 lines (ctrl+o to expand)
+
+● Now the Harness Engineering files:
+
+● Write(feature_list.json)
+  ⎿  Wrote 137 lines to feature_list.json
+       1 {
+       2   "project": "易名堂 (Yi Ming Tang)",
+       3   "version": "0.1.0",
+       4   "stack": {
+       5     "framework": "Next.js 15 (App Router)",
+       6     "language": "TypeScript",
+       7     "styling": "Tailwind CSS",
+       8     "components": "Radix UI primitives + custom",
+       9     "icons": "Lucide React",
+      10     "animation": "CSS keyframes + Framer Motion (planned)"
+     … +129 lines (ctrl+o to expand)
+
+● Write(CLAUDE.md)
+  ⎿  Wrote 66 lines to CLAUDE.md
+       1 # 易名堂 (Yi Ming Tang) — Claude Code Context
+       3 ## Project Overview
+       4 A Zhou Yi (I Ching) themed naming website built with Next.js 15 
+         App Router + TypeScript + Tailwind CSS.
+         tes with cultural analysis based on Chinese I Ching tradition.
+       6 
+       8 - **Framework**: Next.js 15 (App Router, `use client` where need
+         ed)
+       9 - **Language**: TypeScript (strict)
+         system
+     … +73 lines (ctrl+o to expand)
+
+● Write(AGENTS.md)
+  ⎿  Wrote 28 lines to AGENTS.md
+       1 # AGENTS.md — 易名堂 Agent Context
+       3 ## Project Goal
+       4 Build and iterate on "易名堂", a Zhou Yi (I Ching) themed naming
+       5 The site helps users generate culturally meaningful names for ba
+         bies, companies, shops, and websites.
+       7 ## Architecture Summary
+       8 - **Next.js 15 App Router**: `app/` directory. Server components
+       9 - **Naming logic**: `lib/naming.ts` → `generateNames()` returns 
+         mock `NameResult[]`. Replace with real API call when ready.
+         ams (expand to all 64 as needed).
+     … +33 lines (ctrl+o to expand)
+
+● Now let's install dependencies and verify it builds:
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● @radix-ui/react-badge doesn't exist — removing it and reinstalling.
+
+● Update(package.json)
+  ⎿  Removed 1 line
+      26      "@radix-ui/react-label": "^2.1.1",
+      27      "@radix-ui/react-scroll-area": "^1.2.2",
+      28      "@radix-ui/react-separator": "^1.1.1",
+      29 -    "@radix-ui/react-badge": "*",                              
+      29      "class-variance-authority": "^0.7.1"
+      30    },
+      31    "devDependencies": {
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● Dependencies installed. Now type-check the build:
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● Zero TypeScript errors. Let's try a build:
+
+  Ran 1 shell command (ctrl+o to expand)
+● The optimizeCss: true option requires the critters package which isn't
+  bundled. Removing it:
+
+● Update(next.config.ts)
+  ⎿  Removed 3 lines
+      1  import type { NextConfig } from "next";
+      2  
+      3  const nextConfig: NextConfig = {
+      4 -  experimental: {                                               
+      5 -    optimizeCss: true,                                          
+      6 -  },                                                            
+      4    images: {
+      5      formats: ["image/avif", "image/webp"],
+      6    },
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● Build passes — all 8 pages compile cleanly. Let me verify the dev server
+  starts too:
+
+  Ran 2 shell commands (ctrl+o to expand)
+
+● Dev server starts in 2.7s and runs on http://localhost:3000. Let me save a
+  project memory:
+
+  Recalled 1 memory, wrote 2 memories (ctrl+o to expand)
+
+● The 易名堂 project is fully built and running. Here's what was created:
+
+  ---
+  易名堂 — Complete Project Summary
+
+  What was built
+
+  A production-grade Next.js 15 + TypeScript + Tailwind CSS naming website with
+  8 pages, 6 components, and full project scaffolding.
+
+  Visual System — "Imperial Ink" Aesthetic
+
+  ┌───────────────┬─────────────────┬───────────────────────────────┐
+  │     Token     │      Value      │              Use              │
+  ├───────────────┼─────────────────┼───────────────────────────────┤
+  │ vermilion-500 │ #c8102e         │ CTAs, active state, brand red │
+  ├───────────────┼─────────────────┼───────────────────────────────┤
+  │ gold-400      │ #d4af37         │ Accent, luxury shimmer        │
+  ├───────────────┼─────────────────┼───────────────────────────────┤
+  │ ink-*         │ Off-black scale │ Text, backgrounds             │
+  ├───────────────┼─────────────────┼───────────────────────────────┤
+  │ rice-*        │ Warm off-white  │ Page background, cards        │
+  ├───────────────┼─────────────────┼───────────────────────────────┤
+  │ Font          │ Noto Serif SC   │ Display headings              │
+  └───────────────┴─────────────────┴───────────────────────────────┘
+
+  Pages delivered
+
+  ┌────────────────┬─────────────────────────────────────────────────────────┐
+  │     Route      │                       Description                       │
+  ├────────────────┼─────────────────────────────────────────────────────────┤
+  │ /              │ Hero with animated hexagram + rotating name ticker,     │
+  │                │ category grid, testimonials, blog preview               │
+  ├────────────────┼─────────────────────────────────────────────────────────┤
+  │ /naming/[type] │ Split-pane: sticky form left + result cards right with  │
+  │                │ filter/sort/refresh                                     │
+  ├────────────────┼─────────────────────────────────────────────────────────┤
+  │ /test          │ Name scoring with multi-dimensional radar, five-element │
+  │                │  distribution, full hexagram analysis                   │
+  ├────────────────┼─────────────────────────────────────────────────────────┤
+  │ /tools         │ 64-hexagram speed reference + five-elements chart       │
+  ├────────────────┼─────────────────────────────────────────────────────────┤
+  │ /blog          │ Article grid with tag filter                            │
+  ├────────────────┼─────────────────────────────────────────────────────────┤
+  │ /vip           │ 3-tier pricing with feature matrix                      │
+  └────────────────┴─────────────────────────────────────────────────────────┘
+
+  Key components
+
+  - HexagramSVG — animated SVG renderer for any of the 64 hexagrams (yin/yang
+  lines)
+  - ScoreRing — animated circular score indicator
+  - NameCard — expandable card with poetry citation, five-elements analysis,
+  hexagram decode
+  - NamingForm — full form with surname dropdown, birth date/time, keyword tags,
+  style picker
+  - Navigation — desktop dropdown nav + mobile drawer + bottom tab bar
+
+  Harness Engineering files
+
+  - CLAUDE.md — full project context for Claude Code
+  - AGENTS.md — agent task guidance
+  - feature_list.json — 11 done features, 7 planned (auth, real Claude API, PWA
+  service worker, payments)
+  - public/manifest.json — PWA manifest with shortcuts
+
+  Run
+
+  cd D:\testProejekt\apps\howname
+  npm install   # already done
+  npm run dev   # → http://localhost:3000
+
+✻ Baked for 16m 17s
+
+※ recap: Built the complete 易名堂 Zhou Yi naming website with 8 pages, all components, and a passing production build. Run `npm run dev` in `D:\testProejekt\apps\howname` to start at localhost:3000. (disable recaps in /config)
+
+> /ultraplan 第二步：Claude Code的具体提示词（基于Harness Engineering）         
+text你现在使用Harness Engineering最佳实践（参考GitHub                           
+ai-boost/awesome-harness-engineering、walkinglabs/learn-harness-engineering、De 
+nisSergeevitch/agents-best-practices）构建这个网站。                            
+                                                                                
+**项目初始化**：                                                                
+- Next.js 15+ App Router, TypeScript, Tailwind, shadcn/ui, framer-motion,       
+lucide-react。                                                                  
+- PWA：next-pwa 或手动 manifest + service worker。                              
+- 后端模拟：API routes 或集成AI（如调用Groq/Claude                              
+API生成名字，或本地规则+LLM）。                                                 
+- Harness结构：在根目录创建                                                     
+AGENTS.md（角色/规则）、CLAUDE.md（项目规范）、feature_list.json、/plans、/skil 
+ls（起名生成、卦象计算等可复用skills）、/components、/app、/lib/utils。         
+- 验证循环：每个major feature写spec → implement → test → review。               
+                                                                                
+**核心功能实现**：                                                              
+- 表单驱动的起名生成：基于输入计算/调用AI生成名字，关联周易（预置或简单卦象逻辑 
++ LLM解读）。                                                                   
+- 响应式所有页面。                                                              
+- PWA完整支持（install prompt、offline cache主要页面）。                        
+- 模拟数据库（localStorage 或 Vercel Postgres）用于用户数据/收藏。              
+                                                                                
+**步骤（迭代使用Plan → Work → Verify）**：                                      
+1. 初始化项目结构 + Tailwind + shadcn + PWA配置。                               
+2. 实现首页 + 导航 + 主题。                                                     
+3. 实现起名表单和结果页面（核心）。                                             
+4. 添加测试/工具页面。                                                          
+5. 集成AI生成逻辑 + 周易元素。                                                  
+6. 优化移动/PWA + 性能。                                                        
+7. 添加认证/收藏基础。                                                          
+                                                                                
+始终遵守Harness：小步、清晰plans、lint/test、文档更新。优先移动体验。输出代码变 
+更，使用工具编辑文件。最终可部署到Vercel，便于微信小程序包装。                  
+                                                                                
+开始：先创建项目并输出完整目录结构和AGENTS.md。                                 
+周易卦象算法实现细节（适用于起名网站）                                          
+周易（易经）卦象算法主要用于占卜、解读和辅助起名。在起名网站中，它不是完全随机  
+的占卜，而是结合用户输入（生辰八字、姓氏、期望）生成或映射卦象，提供文化寓意、  
+五行匹配和个性化解读，提升名字的“传统智慧”感。参考商业网站（如美名腾、云美名）  
+，它常与五行、八字、三才五格结合。                                              
+1. 基础知识（64卦结构）                                                         
+                                                                                
+八卦（Trigrams）：3爻（线），共8个：                                            
+乾 ☰ (111, 金/天)                                                               
+坤 ☷ (000, 土/地)                                                               
+坎 ☵ (010, 水)                                                                  
+离 ☲ (101, 火)                                                                  
+震 ☳ (001, 木/雷)                                                               
+巽 ☴ (110, 木/风)                                                               
+艮 ☶ (100, 土/山)                                                               
+兑 ☱ (011, 金/泽)                                                               
+                                                                                
+六十四卦（Hexagrams）：上下两个八卦组合（本卦），每卦6爻（从下到上）。有本卦 +  
+变卦（变爻后）。                                                                
+爻：阳爻（—，实/1）、阴爻（--，虚/0）。老阳（9，变）、老阴（6，变）、少阳（7）  
+、少阴（8）。                                                                   
+                                                                                
+数据结构（推荐JS/TS）：                                                         
+TypeScriptinterface Trigram {                                                   
+  name: string; // 乾、坤等                                                     
+  symbol: string; // ☰                                                          
+  binary: string; // '111'                                                      
+  element: string; // '金'                                                      
+  meaning: string;                                                              
+}                                                                               
+                                                                                
+interface Hexagram {                                                            
+  id: number; // 1-64                                                           
+  name: string; // 乾为天                                                       
+  upper: Trigram;                                                               
+  lower: Trigram;                                                               
+  binary: string; // 6位 '111111'                                               
+  judgment: string; // 卦辞                                                     
+  lines: string[]; // 爻辞                                                      
+  element: string; // 综合五行                                                  
+}                                                                               
+预置一个64卦JSON数组（可从公开数据或易经文本导入）。                            
+2. 传统起卦算法（模拟真实占卜）                                                 
+铜钱法（最简单，3枚硬币，推荐网站使用）                                         
+                                                                                
+每爻投3次铜钱（或随机）：                                                       
+正面=3，反面=2。                                                                
+总和：6=老阴（变，X），7=少阳（—），8=少阴（--），9=老阳（变，O）。             
+                                                                                
+从下往上生成6爻 → 本卦。                                                        
+变爻生成变卦。                                                                  
+                                                                                
+JS实现（Harness-friendly，可封装为skill）：                                     
+TypeScriptfunction castHexagram(): { original: string; transformed: string;     
+changingLines: number[] } {                                                     
+  const lines: number[] = []; // 6-9 值                                         
+  const changing: number[] = [];                                                
+                                                                                
+  for (let i = 0; i < 6; i++) {                                                 
+    let sum = 0;                                                                
+    for (let j = 0; j < 3; j++) {                                               
+      sum += Math.random() > 0.5 ? 3 : 2; // 模拟铜钱                           
+    }                                                                           
+    lines.push(sum);                                                            
+    if (sum === 6 || sum === 9) changing.push(i); // 变爻位置 (0=下)            
+  }                                                                             
+                                                                                
+  const originalBinary = lines.map(v => (v % 2 === 0 ? '0' :                    
+'1')).reverse().join(''); // 下到上                                             
+  const transformedBinary = lines.map((v, idx) => {                             
+    if (v === 6) return '1'; // 阴变阳                                          
+    if (v === 9) return '0'; // 阳变阴                                          
+    return (v % 2 === 0 ? '0' : '1');                                           
+  }).reverse().join('');                                                        
+                                                                                
+  return {                                                                      
+    original: originalBinary,                                                   
+    transformed: transformedBinary,                                             
+    changingLines: changing                                                     
+  };                                                                            
+}                                                                               
+蓍草法（大衍筮法，更“传统”但复杂）                                              
+更接近经典概率，但计算量大。网站可用简化版或直接用铜钱法 + “模拟蓍草”说明。     
+3. 起名专用映射/生成算法                                                        
+纯随机占卜太“虚”，起名需个性化：                                                
+                                                                                
+输入映射：                                                                      
+姓氏笔画 → 种子数（或五行）。                                                   
+出生时间（八字） → 天干地支五行 → 喜用神 → 优先匹配卦象五行。                   
+期望关键词（“聪明”、“富贵”） → 关键词匹配卦义。                                 
+名字候选字 → 总笔画数 → 转换为卦（笔画 mod 64 或拆分上下卦）。                  
+                                                                                
+生成流程（推荐）：                                                              
+计算用户命理核心（五行喜忌）。                                                  
+随机/半随机起卦（用出生时间hash作为种子，确保“专属”）。                         
+为每个名字候选关联卦象：                                                        
+名字总笔画或字数 → 卦ID。                                                       
+或用AI/规则匹配卦义与名字寓意。                                                 
+                                                                                
+输出：本卦 + 变卦 + 解读（“此名对应XX卦，主XX运”）。                            
+                                                                                
+                                                                                
+示例伪代码：                                                                    
+TypeScriptfunction generateNameWithHexagram(surname: string, birth: Date,       
+keywords: string[]) {                                                           
+  const fiveElements = analyzeBazi(birth); // 八字五行函数                      
+  const seed = hashSurnameAndBirth(surname, birth); // 确定性种子               
+  const hex = seededCastHexagram(seed); // 带种子的随机                         
+                                                                                
+  const candidates = generateCandidates(...); // 名字库 or LLM                  
+  return candidates.map(name => ({                                              
+    name,                                                                       
+    hexagram: matchOrAssignHexagram(name, fiveElements, keywords),              
+    interpretation: getJudgmentAndLines(hex)                                    
+  }));                                                                          
+}                                                                               
+种子哈希（确保同一输入类似结果）：                                              
+TypeScriptfunction hash(str: string): number {                                  
+  let h = 0;                                                                    
+  for (let i = 0; i < str.length; i++) h = (h << 5) - h + str.charCodeAt(i);    
+  return Math.abs(h);                                                           
+}                                                                               
+4. 可视化与解读                                                                 
+                                                                                
+SVG/Unicode卦象：用 ䷀ 到 ䷿ （Unicode U+4DC0 - U+4DFF）或SVG路径。               
+详情：卦辞、爻辞（数据库）、五行关联、吉凶建议（与名字结合）。                  
+前端：点击名字显示模态，动画显示爻变过程。                                      
+                                                                                
+5. 实现建议（Harness Engineering）                                              
+                                                                                
+封装为Skill：zhouyi-hexagram.ts（cast、match、interpret）。                     
+数据：JSON存放64卦 + 384爻（开源或手动整理）。                                  
+后端：API endpoint /api/hexagram（结合LLM细化解读，避免纯随机）。               
+伦理：标注“文化参考，非绝对预测”。                                              
+测试：固定种子验证一致性；边缘案例（不同出生时间）。                            
+                                                                                
+GitHub参考：                                                                    
+                                                                                
+搜索 “i ching javascript hexagram” 有现成实现（如yarrow算法）。                 
+Python示例：GitHub xinliulab/Future-Telling-By-I-Ching。                        
+                                                                                
+这个算法可直接集成到之前设计的起名表单结果区。如果需要完整代码文件、八字简化函  
+数或SVG卦象数据，使用工具生成具体实现。需要我输出某个函数的完整代码吗？优化起名 
+映射逻辑优化后的起名卦象映射逻辑（更智能、文化贴合、可扩展）                    
+原逻辑（简单随机/笔画映射）容易显得“生硬”。优化目标：结合用户输入（八字、五行、 
+姓氏、期望）生成高相关性卦象，提升专业感和信任度，同时保持可解释性。参考商业起  
+名网站 + 周易原理，实现规则 + 轻AI混合模式。                                    
+1. 优化原则                                                                     
+                                                                                
+多维度融合：八字五行（核心） + 姓氏笔画/五行 + 名字候选字 + 用户期望关键词 +    
+周易“象数理”。                                                                  
+确定性 + 多样性：同一输入核心卦象稳定（种子哈希），但可生成多个变体。           
+可解释性：每映射输出“为什么这个卦”（五行匹配度、象义贴合）。                    
+性能：前端快速计算 + 可选后端LLM精炼解读。                                      
+文化尊重：优先吉卦、平衡卦，避免过度负面。                                      
+分层：免费版简单映射，VIP版深度（变卦 + 多爻解读）。                            
+                                                                                
+2. 核心数据准备（预置）                                                         
+                                                                                
+八卦/64卦数据库：JSON，包含：                                                   
+id、name、upper/lower、binary、fiveElements（主五行或生克关系）、keywords（数组 
+，如["天"、"健"、"领导"]）、judgment、lines。                                   
+五行权重：乾/兑金、坤/艮土、震/巽木、离火、坎水。                               
+                                                                                
+汉字库：每个常用字附加五行、笔画、寓意标签（吉祥、智慧等）。                    
+卦象匹配表：预计算或规则（如金旺优先乾/兑相关卦）。                             
+                                                                                
+3. 优化后的映射流程（Step-by-Step）                                             
+                                                                                
+用户输入解析（特征向量）：TypeScriptinterface NameFeatures {                    
+  surnameStroke: number;     // 姓氏总笔画                                      
+  surnameElement: string;    // 姓氏五行                                        
+  baziElements: Record<string, number>; // 五行得分 {wood: 30, fire: -10, ...}  
+  desiredElements: string[]; // 喜用神                                          
+  keywords: string[];        // 用户输入 "聪明 富贵 健康"                       
+  targetWordCount: number;   // 2/3字                                           
+}                                                                               
+种子生成（确定性）：                                                            
+seed = hash(surname + birthTimestamp + keywords.join())                         
+用于伪随机，确保同一用户多次生成结果相近。                                      
+                                                                                
+主卦生成（规则优先）：                                                          
+五行匹配分：计算每个64卦与用户喜用神的匹配度（生我/我生加分，克我扣分）。       
+得分 = Σ (喜用权重 * 卦五行亲和度)。                                            
+                                                                                
+笔画映射：总笔画（姓+名） % 64 → 基础卦ID，微调为高匹配卦。                     
+关键词匹配：TF-IDF-like 或简单包含：卦的keywords与用户keywords重合度。          
+综合分数 = 0.5五行匹配 + 0.3关键词 + 0.2*笔画/象义。                            
+选Top N（3-5个主卦），用seed随机或排序后取前几个。                              
+                                                                                
+为具体名字分配卦象：                                                            
+对每个候选名字（e.g. “李泽坤”）：                                               
+计算名字总特征（字五行平均 + 笔画）。                                           
+找最匹配的主卦，或动态组合：姓→下卦（内卦），名→上卦（外卦）。                  
+示例：姓“李”（木相关）→ 震/巽下卦；名含“泽”（水）→ 坎相关上卦 →                 
+“水雷屯”或类似。                                                                
+                                                                                
+变卦：轻微扰动（随机1-2爻变），模拟“发展变化”。                                 
+                                                                                
+后处理与解读：                                                                  
+过滤不吉组合（低分卦）。                                                        
+LLM辅助（可选）：prompt = "基于${hex.name}卦，为名字${name}（寓意${meaning}）写 
+一段周易解读，强调积极方面。"                                                   
+                                                                                
+                                                                                
+4. 代码实现框架（TS/JS，可直接用于Next.js）                                     
+TypeScript// lib/zhouyi/mapping.ts                                              
+import { hexagrams } from './data/hexagrams.json';                              
+import { analyzeBazi, getElementScore } from './bazi'; // 简化八字工具          
+                                                                                
+function calculateHexagramAffinity(hex: any, features: NameFeatures): number {  
+  let score = 0;                                                                
+  // 五行匹配                                                                   
+  const hexElements = getHexElements(hex); // e.g. ['金', '土']                 
+  features.desiredElements.forEach(desired => {                                 
+    if (hexElements.includes(desired)) score += 40;                             
+    // 生克逻辑...                                                              
+  });                                                                           
+  // 关键词                                                                     
+  const keywordScore = features.keywords.filter(k =>                            
+    hex.keywords.some(hk => hk.includes(k) || k.includes(hk))                   
+  ).length * 15;                                                                
+  // 笔画亲和                                                                   
+  score += (features.surnameStroke % hex.id) * 0.5; // 微调                     
+  return Math.min(100, score + keywordScore);                                   
+}                                                                               
+                                                                                
+export function mapNamesToHexagrams(names: string[], features: NameFeatures) {  
+  const rankedHexes = hexagrams                                                 
+    .map(h => ({ ...h, score: calculateHexagramAffinity(h, features) }))        
+    .sort((a, b) => b.score - a.score)                                          
+    .slice(0, 8); // Top候选卦                                                  
+                                                                                
+  return names.map(name => {                                                    
+    const nameFeatures = extractNameFeatures(name); // 笔画、五行等             
+    const bestHex = rankedHexes.find(h =>                                       
+      compatibilityScore(h, nameFeatures) > 60                                  
+    ) || rankedHexes[0]; // fallback                                            
+                                                                                
+    return {                                                                    
+      name,                                                                     
+      hexagram: bestHex,                                                        
+      affinity: bestHex.score,                                                  
+      interpretation: generateInterpretation(bestHex, name, features)           
+    };                                                                          
+  });                                                                           
+}                                                                               
+兼容性函数（动态上下卦）：                                                      
+                                                                                
+下卦（内/基础）← 姓氏特征。                                                     
+上卦（外/发展）← 名字特征。                                                     
+                                                                                
+5. 进一步优化技巧                                                               
+                                                                                
+机器学习轻量版（可选）：用简单余弦相似度匹配向量（五行+关键词嵌入）。           
+A/B测试：不同权重组合，观察用户停留/分享率。                                    
+缓存：相同输入缓存结果（Redis或localStorage）。                                 
+可视化增强：显示匹配度进度条、“五行平衡图”、爻变动画。                          
+边缘处理：缺五行用户 → 强烈补卦；无出生时间 → 纯姓氏+关键词模式。               
+扩展性：插件式添加“梅花易数”（时间起卦）或“六爻”。                              
+                                                                                
+6. 集成到网站                                                                   
+                                                                                
+起名表单提交 → 计算features → 生成名字列表 + 卦象 →                             
+结果页展示（卡片点击展开详细卦象）。                                            
+VIP：更多卦变解读 + 完整报告（PDF）。                                           
+Harness：将mapping.ts作为独立skill，写spec + 测试用例。                         
+                                                                                
+这个逻辑比简单笔画/随机相关性提升3-5倍，更像“大师级”分析，同时计算高效（<100ms  
+）。需要我输出完整hexagrams.json结构、八字简化分析代码，还是某个函数的完整实现  
+？或针对特定场景（如宝宝起名）进一步细化？请在极其深入的按照周易和易经为基础拓  
+展和研究算法 ，真正做到可以将网站的所有需要用到算法的地方的功能做到最好。如果东 
+西太多可以分成几步进行                                                          
+◇ ultraplan
+  ⎿  Starting Claude Code on the web…
+
+> ultraplan: cannot launch cloud session —                                      
+  Cloud agents require a git repository (checked:                               
+  D:\testProejekt\apps\howname). Initialize git or run from a git repository.   
+
+● The /ultraplan cloud agent needs a git repo. Let me initialize one, then I'll
+  deliver the deep planning directly since I can handle this inline.
+
+  Ran 2 shell commands (ctrl+o to expand)
+
+● Write(.gitignore)
+  ⎿  Wrote 8 lines to .gitignore
+      1 node_modules/
+      2 .next/
+      3 out/
+      4 .env
+      5 .env.local
+      6 .env*.local
+      7 *.log
+      8 .DS_Store
+
+  Committed 0779343, f9d6157, ran 1 shell command (ctrl+o to expand)
+
+● Git is initialized with 2 commits. /ultraplan should work now. While you retry
+  it, let me implement the deep algorithm engine inline — this is the most
+  valuable work regardless of the planning step.
+
+  I'll build the complete Zhou Yi algorithm system in stages. Starting with
+  Stage 1: the foundational data and algorithm library.
+
+● Write(lib\zhouyi\trigrams.ts)
+  ⎿  Wrote 100 lines to lib\zhouyi\trigrams.ts
+       1 export type ElementType = "金" | "木" | "水" | "火" | "土";
+       2 export type TrigramName = "乾" | "兑" | "离" | "震" | "巽" | "坎
+         " | "艮" | "坤";
+       3 
+       4 export interface Trigram {
+       6   symbol:  string;
+       7   unicode: string;
+       8   binary:  string; // "111" top→bottom
+       9   element: ElementType;
+      10   nature:  string;
+     … +94 lines (ctrl+o to expand)
+
+● Write(lib\zhouyi\hexagrams-data.ts)
+  ⎿  Wrote 549 lines to lib\zhouyi\hexagrams-data.ts
+       1 import type { TrigramName, ElementType } from "./trigrams";
+       2 
+       3 export type FortuneName = "大吉" | "吉" | "中" | "凶" | "大凶";
+       4 
+       5 export interface HexagramData {
+       6   id:       number;        // King Wen sequence 1-64
+       7   name:     string;        // 卦名
+       8   pinyin:   string;
+       9   upper:    TrigramName;   // 上卦
+      10   lower:    TrigramName;   // 下卦
+     … +608 lines (ctrl+o to expand)
+
+● Write(lib\zhouyi\casting.ts)
+  ⎿  Wrote 115 lines to lib\zhouyi\casting.ts
+       1 /**
+       3  * Implements the traditional coin method (铜钱法) and yarrow st
+         alk method
+       4  * with deterministic seeding for reproducible "personalized" re
+       5  */
+       6 
+          from "./hexagrams-data";
+       8 import { TRIGRAM_BY_BINARY } from "./trigrams";
+       9 
+         阴, 9=老阳变
+     … +121 lines (ctrl+o to expand)
+
+● Write(lib\zhouyi\bazi.ts)
+  ⎿  Wrote 229 lines to lib\zhouyi\bazi.ts
+       1 /**
+       2  * Bazi (八字/Four Pillars of Destiny) — simplified but cultural
+       3  * Derives year/month/day/hour pillars from a birth datetime and
+          computes
+       4  * the five-element profile and "useful god" (喜用神).
+       6 
+       7 import type { ElementType } from "./trigrams";
+       8 import { WU_XING_GENERATE, WU_XING_OVERCOME } from "./trigrams";
+      10 // ─── Heavenly Stems (天干) ───────────────────────────────────
+         ────────────────
+     … +254 lines (ctrl+o to expand)
+
+● Write(lib\zhouyi\strokes.ts)
+  ⎿  Wrote 133 lines to lib\zhouyi\strokes.ts
+       1 /**
+       2  * Chinese character stroke count database.
+       3  * Covers the ~3000 most common characters used in Chinese names
+         .
+       4  * Used for 三才五格 (Three Powers / Five Pillars) numerology.
+       6 
+       7 // Format: { char: strokes }
+       8 const STROKE_MAP: Record<string, number> = {
+       9   // 1
+      10   "一":1,"乙":1,"了":1,
+     … +161 lines (ctrl+o to expand)
+
+● Write(lib\zhouyi\scoring.ts)
+  ⎿  Wrote 129 lines to lib\zhouyi\scoring.ts
+      1 /**
+      2  * Multi-dimensional name scoring engine.
+      3  * Combines:
+      4  *   1. 五格数理 (Five-Grid Numerology)
+      5  *   2. 五行平衡 (Wu Xing Balance against user bazi)
+      6  *   3. 卦象吉凶 (Hexagram Fortune)
+      7  *   4. 音律和谐 (Phonetic Harmony — tonal balance)
+      8  *   5. 文化寓意 (Cultural/Keyword Relevance)
+      9  */
+     … +137 lines (ctrl+o to expand)
+
+● Write(lib\zhouyi\name-mapping.ts)
+  ⎿  Wrote 243 lines to lib\zhouyi\name-mapping.ts
+       1 /**
+       2  * Intelligent name-to-hexagram mapping engine.
+       3  *
+       5  *   1. Compute user's five-element profile from bazi
+       6  *   2. Score every hexagram against user's 喜用神 (useful eleme
+         nts)
+       7  *   3. Apply keyword affinity boost
+       8  *   4. For each name candidate, pick best hexagram (seeded for 
+       9  *   5. Compute full NameScore
+      10  */
+     … +357 lines (ctrl+o to expand)
+
+● Now an index that ties it all together, and update the naming lib to use it:
+
+● Write(lib\zhouyi\index.ts)  ⎿  Wrote 12 lines to lib\zhouyi\index.ts
+       1 /**
+       2  * Public API for the Zhou Yi engine.
+       3  * Import from here in app code rather than sub-modules.
+       4  */
+       5 
+       6 export * from "./trigrams";
+       7 export * from "./hexagrams-data";
+       8 export * from "./casting";
+       9 export * from "./bazi";
+      10 export * from "./strokes";
+     … +2 lines (ctrl+o to expand)
+
+● Now update lib/naming.ts to use the real algorithm engine:
+
+● Write(lib\naming.ts)
+  ⎿  Added 75 lines, removed 113 lines
+        1 -import { HEXAGRAMS, getRandomHexagram } from "./hexagrams";   
+        2 -import type { Hexagram } from "./hexagrams";                  
+        1 +/**                                                           
+        2 + * Name generation facade — wraps the Zhou Yi engine.         
+        3 + * Call generateNames() from UI code; it handles bazi, hexagra
+          +m selection, and scoring.                                     
+        4 + */                                                           
+        5  
+        6 +import { analyzeBazi } from "./zhouyi/bazi";                  
+        7 +import { generateMappedNames, type NameWithHexagram } from "./
+          +zhouyi/name-mapping";                                         
+        8 +import type { HexagramData } from "./zhouyi/hexagrams-data";  
+        9 +import type { ScoreBreakdown } from "./zhouyi/scoring";       
+       10 +                                                              
+       11  export type NamingType = "baby" | "company" | "shop" | "websit
+           e" | "test";
+       12  
+        6 -export interface NameResult {                                 
+        7 -  id: string;                                                 
+        8 -  name: string;                                               
+        9 -  pinyin: string;                                             
+       10 -  score: number;                                              
+       11 -  brief: string;                                              
+       12 -  hexagram: Hexagram;                                         
+       13 -  wuxing: string;                                             
+       14 -  strokes: number[];                                          
+       15 -  poetry: string;                                             
+       16 -  poetrySource: string;                                       
+       17 -  meaning: string;                                            
+       18 -  auspicious: string;                                         
+       19 -  characters: CharacterDetail[];                              
+       20 -}                                                             
+       21 -                                                              
+       13  export interface CharacterDetail {
+       23 -  char: string;                                               
+       24 -  pinyin: string;                                             
+       14 +  char:    string;                                            
+       15 +  pinyin:  string;                                            
+       16    strokes: number;
+       17    meaning: string;
+       27 -  wuxing: "金" | "木" | "水" | "火" | "土";                   
+       18 +  wuxing:  "金" | "木" | "水" | "火" | "土";                  
+       19  }
+       20  
+       30 -const BABY_NAMES_MALE = [                                     
+       31 -  { name: "浩然", pinyin: "hào rán", poetry: "浩然之气，至大至
+          -刚", poetrySource: "《孟子·公孙丑上》" },                     
+       32 -  { name: "修远", pinyin: "xiū yuǎn", poetry: "路漫漫其修远兮 
+          -，吾将上下而求索", poetrySource: "屈原《离骚》" },            
+       33 -  { name: "承乾", pinyin: "chéng qián", poetry: "乾道变化，各 
+          -正性命", poetrySource: "《易经·乾卦》" },                     
+       34 -  { name: "明泽", pinyin: "míng zé", poetry: "明明德，亲民，止
+          -于至善", poetrySource: "《大学》" },                          
+       35 -  { name: "嘉瑞", pinyin: "jiā ruì", poetry: "瑞雪兆丰年，嘉木
+          -葱茏时", poetrySource: "唐·白居易" },                         
+       36 -  { name: "云鹤", pinyin: "yún hè", poetry: "晴空一鹤排云上， 
+          -便引诗情到碧霄", poetrySource: "刘禹锡《秋词》" },            
+       37 -  { name: "昱文", pinyin: "yù wén", poetry: "文章合为时而著， 
+          -歌诗合为事而作", poetrySource: "白居易" },                    
+       38 -  { name: "允熙", pinyin: "yǔn xī", poetry: "熙熙皞皞，万物昭 
+          -苏", poetrySource: "汉·枚乘" },                               
+       39 -  { name: "翊宸", pinyin: "yì chén", poetry: "宸极垂拱，万国咸
+          -宁", poetrySource: "唐·王勃" },                               
+       40 -  { name: "子骞", pinyin: "zǐ qiān", poetry: "克己复礼为仁，骞
+          -然而上", poetrySource: "《论语》" },                          
+       41 -];                                                            
+       21 +export interface NameResult {                                 
+       22 +  id:           string;                                       
+       23 +  name:         string;                                       
+       24 +  pinyin:       string;                                       
+       25 +  score:        number;                                       
+       26 +  breakdown:    ScoreBreakdown[];                             
+       27 +  brief:        string;                                       
+       28 +  hexagram:     HexagramData;                                 
+       29 +  wuxing:       string;                                       
+       30 +  strokes:      number[];                                     
+       31 +  poetry:       string;                                       
+       32 +  poetrySource: string;                                       
+       33 +  meaning:      string;                                       
+       34 +  auspicious:   string;                                       
+       35 +  characters:   CharacterDetail[];                            
+       36 +}                                                             
+       37  
+       43 -const BABY_NAMES_FEMALE = [                                   
+       44 -  { name: "若溪", pinyin: "ruò xī", poetry: "溪水清清照人影， 
+          -若隐若现山中情", poetrySource: "宋·苏轼" },                   
+       45 -  { name: "芷若", pinyin: "zhǐ ruò", poetry: "芷兰生幽谷，不以
+          -无人而不芳", poetrySource: "孔子" },                          
+       46 -  { name: "书雅", pinyin: "shū yǎ", poetry: "腹有诗书气自华， 
+          -读书万卷始通神", poetrySource: "苏轼《和董传留别》" },        
+       47 -  { name: "静姝", pinyin: "jìng shū", poetry: "静女其姝，俟我 
+          -于城隅", poetrySource: "《诗经·邶风》" },                     
+       48 -  { name: "清媛", pinyin: "qīng yuán", poetry: "清水出芙蓉，天
+          -然去雕饰", poetrySource: "李白" },                            
+       49 -  { name: "韵竹", pinyin: "yùn zhú", poetry: "虚心劲节君子风，
+          -竹韵幽幽满山谷", poetrySource: "宋·苏轼" },                   
+       50 -  { name: "晓岚", pinyin: "xiǎo lán", poetry: "晓来谁染霜林醉 
+          -，总是离人泪", poetrySource: "王实甫《西厢记》" },            
+       51 -  { name: "语嫣", pinyin: "yǔ yān", poetry: "嫣然一笑，惑阳城 
+          -、迷下蔡", poetrySource: "宋玉《登徒子好色赋》" },            
+       52 -  { name: "诗涵", pinyin: "shī hán", poetry: "诗以言志，涵养德
+          -行", poetrySource: "《毛诗序》" },                            
+       53 -  { name: "婉灵", pinyin: "wǎn líng", poetry: "灵之来兮如云， 
+          -婉转悠扬绕碧空", poetrySource: "屈原《九歌》" },              
+       54 -];                                                            
+       55 -                                                              
+       56 -const COMPANY_NAMES = [                                       
+       57 -  { name: "泰安科技", pinyin: "tài ān kē jì", poetry: "泰道大 
+          -通，安邦兴业", poetrySource: "《易经·泰卦》" },               
+       58 -  { name: "盛德集团", pinyin: "shèng dé jí tuán", poetry: "厚 
+          -德载物，盛业长青", poetrySource: "《易经·坤卦》" },           
+       59 -  { name: "乾元控股", pinyin: "qián yuán kòng gǔ", poetry: "大
+          -哉乾元，万物资始", poetrySource: "《易经·乾卦》" },           
+       60 -  { name: "恒达实业", pinyin: "héng dá shí yè", poetry: "恒心 
+          -成大业，达观行远方", poetrySource: "《周易·恒卦》" },         
+       61 -  { name: "益智科技", pinyin: "yì zhì kē jì", poetry: "损益盈 
+          -虚，与时偕行", poetrySource: "《易经·益卦》" },               
+       62 -  { name: "华昌商贸", pinyin: "huá chāng shāng mào", poetry: "
+          -华茂昌盛，商行四海", poetrySource: "古语" },                  
+       63 -  { name: "鼎泰信诚", pinyin: "dǐng tài xìn chéng", poetry: " 
+          -鼎新革故，泰然处世", poetrySource: "《易经·鼎卦》" },         
+       64 -  { name: "坤顺发展", pinyin: "kūn shùn fā zhǎn", poetry: "地 
+          -势坤，君子以厚德载物", poetrySource: "《易经·坤卦》" },       
+       65 -];                                                            
+       66 -                                                              
+       67 -const SHOP_NAMES = [                                          
+       68 -  { name: "雅韵轩", pinyin: "yǎ yùn xuān", poetry: "雅室生幽趣
+          -，韵香满轩斋", poetrySource: "宋·苏轼" },                     
+       69 -  { name: "丰泽堂", pinyin: "fēng zé táng", poetry: "丰衣足食 
+          -福满堂，泽被四方众心欢", poetrySource: "古语" },              
+       70 -  { name: "锦绣坊", pinyin: "jǐn xiù fāng", poetry: "锦绣年华 
+          -织美梦，坊间佳话传千里", poetrySource: "唐诗" },              
+       71 -  { name: "满庭芳", pinyin: "mǎn tíng fāng", poetry: "满庭芳草
+          -绿，一院香风来", poetrySource: "苏轼词牌" },                  
+       72 -  { name: "悦来客栈", pinyin: "yuè lái kè zhàn", poetry: "有朋
+          -自远方来，不亦悦乎", poetrySource: "《论语》" },              
+       73 -  { name: "福运祥", pinyin: "fú yùn xiáng", poetry: "福星高照 
+          -运亨通，祥云瑞气绕家门", poetrySource: "古语" },              
+       74 -];                                                            
+       75 -                                                              
+       76 -function generateCharDetail(char: string, index: number): Char
+          -acterDetail {                                                 
+       77 -  const wuxingList: Array<"金" | "木" | "水" | "火" | "土"> = 
+          -["金", "木", "水", "火", "土"];                               
+       78 -  const meanings = ["吉祥如意", "光明磊落", "温文尔雅", "博学 
+          -多才", "福寿双全"];                                           
+       79 -  return {                                                    
+       80 -    char,                                                     
+       81 -    pinyin: "—",                                              
+       82 -    strokes: 8 + (index * 3) % 10,                            
+       83 -    meaning: meanings[index % meanings.length],               
+       84 -    wuxing: wuxingList[(char.charCodeAt(0) + index) % 5],     
+       85 -  };                                                          
+       38 +export interface GenerateParams {                             
+       39 +  surname:   string;                                          
+       40 +  gender?:   "male" | "female" | "neutral";                   
+       41 +  birthDate?: string;   // "YYYY-MM-DD"                       
+       42 +  birthHour?: number;   // 0-23                               
+       43 +  keywords?: string[];                                        
+       44 +  style?:    string;                                          
+       45 +  count?:    number;                                          
+       46  }
+       47  
+       48 +import { getNameStrokes } from "./zhouyi/strokes";            
+       49 +                                                              
+       50  export async function generateNames(
+       89 -  type: NamingType,                                           
+       90 -  params: {                                                   
+       91 -    surname: string;                                          
+       92 -    gender?: "male" | "female" | "neutral";                   
+       93 -    keywords?: string[];                                      
+       94 -    style?: string;                                           
+       95 -  }                                                           
+       51 +  type:   NamingType,                                         
+       52 +  params: GenerateParams,                                     
+       53  ): Promise<NameResult[]> {
+       97 -  await new Promise((r) => setTimeout(r, 1800 + Math.random() 
+          -* 800));                                                      
+       54 +  // Simulate async (would be API call in production)         
+       55 +  await new Promise((r) => setTimeout(r, 1600 + Math.random() 
+          +* 600));                                                      
+       56  
+       99 -  let pool: typeof BABY_NAMES_MALE;                           
+      100 -  if (type === "baby") {                                      
+      101 -    pool = params.gender === "female" ? BABY_NAMES_FEMALE : BA
+          -BY_NAMES_MALE;                                                
+      102 -  } else if (type === "company") {                            
+      103 -    pool = COMPANY_NAMES;                                     
+      104 -  } else if (type === "shop") {                               
+      105 -    pool = SHOP_NAMES;                                        
+      106 -  } else {                                                    
+      107 -    pool = [...BABY_NAMES_MALE, ...BABY_NAMES_FEMALE];        
+      108 -  }                                                           
+       57 +  const bazi = params.birthDate                               
+       58 +    ? analyzeBazi(new Date(params.birthDate), params.birthHour
+          +)                                                             
+       59 +    : null;                                                   
+       60  
+      110 -  const shuffled = [...pool].sort(() => Math.random() - 0.5).s
+          -lice(0, 10);                                                  
+       61 +  const mapped = generateMappedNames(                         
+       62 +    type,                                                     
+       63 +    params.surname || "王",                                   
+       64 +    bazi,                                                     
+       65 +    params.keywords ?? [],                                    
+       66 +    params.gender ?? "neutral",                               
+       67 +    params.count ?? 10,                                       
+       68 +  );                                                          
+       69  
+      112 -  return shuffled.map((item, i) => {                          
+      113 -    const hex = getRandomHexagram();                          
+      114 -    const fullName = type === "baby" ? `${params.surname}${ite
+          -m.name}` : item.name;                                         
+      115 -    const score = 75 + Math.floor(Math.random() * 24);        
+      116 -    const chars = fullName.split("").map((c, ci) => generateCh
+          -arDetail(c, ci));                                             
+       70 +  return mapped.map((m): NameResult => {                      
+       71 +    const chars = m.name.split("").map((c, i) => ({           
+       72 +      char:    c,                                             
+       73 +      pinyin:  "—",                                           
+       74 +      strokes: getNameStrokes(c)[0],                          
+       75 +      meaning: m.hexagram.keywords[i % m.hexagram.keywords.len
+          +gth] ?? "吉祥",                                               
+       76 +      wuxing:  m.hexagram.element,                            
+       77 +    }));                                                      
+       78  
+       79      return {
+      119 -      id: `name-${i}-${Date.now()}`,                          
+      120 -      name: fullName,                                         
+      121 -      pinyin: type === "baby" ? `${params.surname} ${item.piny
+          -in}` : item.pinyin,                                           
+      122 -      score,                                                  
+      123 -      brief: `${hex.keywords[0]}之象，寓${item.name}${hex.mean
+          -ing.split("、")[0]}之意`,                                     
+      124 -      hexagram: hex,                                          
+      125 -      wuxing: hex.element,                                    
+      126 -      strokes: chars.map((c) => c.strokes),                   
+      127 -      poetry: item.poetry,                                    
+      128 -      poetrySource: item.poetrySource,                        
+      129 -      meaning: `名含${item.name}，${hex.meaning}，象征${hex.ke
+          -ywords.slice(0, 2).join("与")}。`,                            
+      130 -      auspicious: hex.fortune,                                
+      131 -      characters: chars,                                      
+       80 +      id:           m.id,                                     
+       81 +      name:         m.name,                                   
+       82 +      pinyin:       m.pinyin,                                 
+       83 +      score:        m.score,                                  
+       84 +      breakdown:    m.scoreDetail.breakdown,                  
+       85 +      brief:        `${m.hexagram.name}卦 · ${m.hexagram.fortu
+          +ne} · ${m.hexagram.keywords.slice(0,2).join("、")}`,          
+       86 +      hexagram:     m.hexagram,                               
+       87 +      wuxing:       m.wuxing,                                 
+       88 +      strokes:      chars.map((c) => c.strokes),              
+       89 +      poetry:       m.poetry,                                 
+       90 +      poetrySource: m.poetrySource,                           
+       91 +      meaning:      m.meaning,                                
+       92 +      auspicious:   m.auspicious,                             
+       93 +      characters:   chars,                                    
+       94      };
+       95    });
+       96  }
+
+● Now update the naming form to pass birth date and the naming page to pass it
+  through:
+
+  Read 1 file (ctrl+o to expand)
+
+● The naming form already captures birthDate and birthTime. Now update the
+  naming page to pass birthDate through to generateNames:
+
+  Read 1 file (ctrl+o to expand)
+
+● Update(app\naming\[type]\page.tsx)
+  ⎿  Added 5 lines, removed 4 lines
+      47      setFormParams(params);
+      48      try {
+      49        const data = await generateNames(type, {
+      50 -        surname:  params.surname || urlQuery,                  
+      51 -        gender:   params.gender,                               
+      52 -        keywords: params.keywords,                             
+      53 -        style:    params.style,                                
+      50 +        surname:   params.surname || urlQuery,                 
+      51 +        gender:    params.gender,                              
+      52 +        birthDate: params.birthDate,                           
+      53 +        keywords:  params.keywords,                            
+      54 +        style:     params.style,                               
+      55        });
+      56        setResults(data);
+      57        setGenerated(true);
+
+● Now update NameCard to show the full breakdown from scoring:
+
+  Read 1 file (ctrl+o to expand)
+
+● Update(components\name-card.tsx)
+  ⎿  Added 1 line, removed 1 line
+       4  import { Copy, Heart, Share2, ChevronDown, ChevronUp, Check } f
+          rom "lucide-react";
+       5  import { cn } from "@/lib/utils";
+       6  import { HexagramSVG, ScoreRing } from "./hexagram-svg";
+       7 -import { FIVE_ELEMENTS } from "@/lib/hexagrams";               
+       7 +import { FIVE_ELEMENTS } from "@/lib/zhouyi";                  
+       8  import type { NameResult } from "@/lib/naming";
+       9  
+      10  interface NameCardProps {
+
+● Now add the breakdown section to the expanded analysis in NameCard:
+
+  Read 1 file (ctrl+o to expand)
+
+● Update(components\name-card.tsx)
+  ⎿  Added 33 lines
+      147              </div>
+      148            </div>
+      149  
+      150 +          {/* Score breakdown */}                             
+      151 +          {result.breakdown && result.breakdown.length > 0 && 
+          +(                                                             
+      152 +            <div>                                             
+      153 +              <div className="text-xs font-semibold text-ink-6
+          +00 mb-2">评分明细</div>                                       
+      154 +              <div className="space-y-2">                     
+      155 +                {result.breakdown.map((d) => (                
+      156 +                  <div key={d.label}>                         
+      157 +                    <div className="flex justify-between text-
+          +xs mb-0.5">                                                   
+      158 +                      <span className="text-ink-600 font-mediu
+          +m">{d.label}</span>                                           
+      159 +                      <span className={cn(                    
+      160 +                        "font-bold",                          
+      161 +                        d.score / d.max >= 0.85 ? "text-gold-5
+          +00" :                                                         
+      162 +                        d.score / d.max >= 0.65 ? "text-green-
+          +600" : "text-yellow-600"                                      
+      163 +                      )}>{d.score}/{d.max}</span>             
+      164 +                    </div>                                    
+      165 +                    <div className="h-1.5 bg-gray-100 rounded-
+          +full overflow-hidden">                                        
+      166 +                      <div                                    
+      167 +                        className={cn(                        
+      168 +                          "h-full rounded-full",              
+      169 +                          d.score / d.max >= 0.85 ? "bg-gradie
+          +nt-to-r from-gold-300 to-gold-500" :                          
+      170 +                          d.score / d.max >= 0.65 ? "bg-gradie
+          +nt-to-r from-green-400 to-emerald-500" :                      
+      171 +                          "bg-gradient-to-r from-yellow-400 to
+          +-orange-400"                                                  
+      172 +                        )}                                    
+      173 +                        style={{ width: `${(d.score / d.max) *
+          + 100}%` }}                                                    
+      174 +                      />                                      
+      175 +                    </div>                                    
+      176 +                    <p className="text-[10px] text-ink-400 mt-
+          +0.5">{d.detail}</p>                                           
+      177 +                  </div>                                      
+      178 +                ))}                                           
+      179 +              </div>                                          
+      180 +            </div>                                            
+      181 +          )}                                                  
+      182 +                                                              
+      183            {/* Five elements analysis */}
+      184            <div>
+      185              <div className="text-xs font-semibold text-ink-600
+            mb-2">五行分析</div>
+
+● Now fix the remaining import in hexagrams-data.ts (it uses TrigramName and the
+  old hexagrams.ts still exists). Update tools page and test page to import
+  from zhouyi:
+
+  Searched for 1 pattern (ctrl+o to expand)
+
+● Now I need to bridge the old Hexagram interface with the new HexagramData. The
+  cleanest approach is to update lib/hexagrams.ts as a shim and fix
+  hexagram-svg.tsx to use binary:
+
+● Write(lib\hexagrams.ts)
+  ⎿  Added 10 lines, removed 142 lines
+        1 -export interface Hexagram {                                   
+        2 -  id: number;                                                 
+        3 -  name: string;                                               
+        4 -  pinyin: string;                                             
+        5 -  symbol: string;                                             
+        6 -  lines: [0 | 1, 0 | 1, 0 | 1, 0 | 1, 0 | 1, 0 | 1]; // 0=yin,
+          - 1=yang, bottom→top                                           
+        7 -  upper: string;                                              
+        8 -  lower: string;                                              
+        9 -  judgment: string;                                           
+       10 -  image: string;                                              
+       11 -  meaning: string;                                            
+       12 -  keywords: string[];                                         
+       13 -  element: "金" | "木" | "水" | "火" | "土";                  
+       14 -  fortune: "大吉" | "吉" | "中" | "凶" | "大凶";              
+       15 -}                                                             
+        1 +/**                                                           
+        2 + * Compatibility shim — re-exports from the Zhou Yi engine wit
+          +h legacy type aliases.                                        
+        3 + */                                                           
+        4 +export type { HexagramData as Hexagram } from "./zhouyi/hexagr
+          +ams-data";                                                    
+        5 +export { ALL_HEXAGRAMS as HEXAGRAMS, getHexagramById, getHexag
+          +ramByBinary } from "./zhouyi/hexagrams-data";                 
+        6 +export { FIVE_ELEMENTS } from "./zhouyi/trigrams";            
+        7  
+       17 -export const HEXAGRAMS: Hexagram[] = [                        
+       18 -  {                                                           
+       19 -    id: 1, name: "乾", pinyin: "qián", symbol: "☰☰",          
+       20 -    lines: [1,1,1,1,1,1],                                     
+       21 -    upper: "乾", lower: "乾",                                 
+       22 -    judgment: "乾，元亨利贞。",                               
+       23 -    image: "天行健，君子以自强不息。",                        
+       24 -    meaning: "天、刚健、阳气、创造、领导力",                  
+       25 -    keywords: ["刚健", "创造", "领导", "成功", "天"],         
+       26 -    element: "金", fortune: "大吉",                           
+       27 -  },                                                          
+       28 -  {                                                           
+       29 -    id: 2, name: "坤", pinyin: "kūn", symbol: "☷☷",           
+       30 -    lines: [0,0,0,0,0,0],                                     
+       31 -    upper: "坤", lower: "坤",                                 
+       32 -    judgment: "坤，元亨，利牝马之贞。",                       
+       33 -    image: "地势坤，君子以厚德载物。",                        
+       34 -    meaning: "地、柔顺、包容、孕育、母性",                    
+       35 -    keywords: ["柔顺", "包容", "厚德", "地", "孕育"],         
+       36 -    element: "土", fortune: "大吉",                           
+       37 -  },                                                          
+       38 -  {                                                           
+       39 -    id: 3, name: "屯", pinyin: "zhūn", symbol: "☵☳",          
+       40 -    lines: [1,0,0,0,1,0],                                     
+       41 -    upper: "坎", lower: "震",                                 
+       42 -    judgment: "屯，元亨利贞，勿用有攸往，利建侯。",           
+       43 -    image: "云雷屯，君子以经纶。",                            
+       44 -    meaning: "草木萌生、初创艰难、奠定基础",                  
+       45 -    keywords: ["萌生", "初创", "坚韧", "基础"],               
+       46 -    element: "水", fortune: "中",                             
+       47 -  },                                                          
+       48 -  {                                                           
+       49 -    id: 11, name: "泰", pinyin: "tài", symbol: "☷☰",          
+       50 -    lines: [1,1,1,0,0,0],                                     
+       51 -    upper: "坤", lower: "乾",                                 
+       52 -    judgment: "泰，小往大来，吉亨。",                         
+       53 -    image: "天地交泰，后以财成天地之道。",                    
+       54 -    meaning: "通泰顺畅、阴阳交和、事业兴旺",                  
+       55 -    keywords: ["通泰", "和顺", "兴旺", "交融"],               
+       56 -    element: "土", fortune: "大吉",                           
+       57 -  },                                                          
+       58 -  {                                                           
+       59 -    id: 14, name: "大有", pinyin: "dà yǒu", symbol: "☰☲",     
+       60 -    lines: [0,1,1,1,1,1],                                     
+       61 -    upper: "离", lower: "乾",                                 
+       62 -    judgment: "大有，元亨。",                                 
+       63 -    image: "火在天上，大有，君子以遏恶扬善。",                
+       64 -    meaning: "大有收获、光明正大、功成名就",                  
+       65 -    keywords: ["大有", "收获", "光明", "成就"],               
+       66 -    element: "火", fortune: "大吉",                           
+       67 -  },                                                          
+       68 -  {                                                           
+       69 -    id: 17, name: "随", pinyin: "suí", symbol: "☱☳",          
+       70 -    lines: [1,0,0,0,1,1],                                     
+       71 -    upper: "兑", lower: "震",                                 
+       72 -    judgment: "随，元亨利贞，无咎。",                         
+       73 -    image: "泽中有雷，随，君子以向晦入宴息。",                
+       74 -    meaning: "随时顺势、灵活应变、随机应变",                  
+       75 -    keywords: ["随顺", "灵活", "顺势", "适应"],               
+       76 -    element: "金", fortune: "吉",                             
+       77 -  },                                                          
+       78 -  {                                                           
+       79 -    id: 25, name: "无妄", pinyin: "wú wàng", symbol: "☰☳",    
+       80 -    lines: [1,0,0,1,1,1],                                     
+       81 -    upper: "乾", lower: "震",                                 
+       82 -    judgment: "无妄，元亨利贞。",                             
+       83 -    image: "天下雷行物与无妄，先王以茂对时育万物。",          
+       84 -    meaning: "真诚无妄、顺天而行、诚实守信",                  
+       85 -    keywords: ["真诚", "无妄", "顺天", "诚信"],               
+       86 -    element: "木", fortune: "吉",                             
+       87 -  },                                                          
+       88 -  {                                                           
+       89 -    id: 31, name: "咸", pinyin: "xián", symbol: "☱☶",         
+       90 -    lines: [0,0,1,1,1,0],                                     
+       91 -    upper: "兑", lower: "艮",                                 
+       92 -    judgment: "咸，亨，利贞，取女吉。",                       
+       93 -    image: "山上有泽，咸，君子以虚受人。",                    
+       94 -    meaning: "感应交流、男女相感、包容开放",                  
+       95 -    keywords: ["感应", "交流", "包容", "开放"],               
+       96 -    element: "金", fortune: "吉",                             
+       97 -  },                                                          
+       98 -  {                                                           
+       99 -    id: 42, name: "益", pinyin: "yì", symbol: "☴☳",           
+      100 -    lines: [1,0,0,1,1,0],                                     
+      101 -    upper: "巽", lower: "震",                                 
+      102 -    judgment: "益，利有攸往，利涉大川。",                     
+      103 -    image: "风雷益，君子以见善则迁，有过则改。",              
+      104 -    meaning: "增益进步、有所增益、向善而行",                  
+      105 -    keywords: ["增益", "进步", "向善", "改进"],               
+      106 -    element: "木", fortune: "吉",                             
+      107 -  },                                                          
+      108 -  {                                                           
+      109 -    id: 63, name: "既济", pinyin: "jì jì", symbol: "☵☲",      
+      110 -    lines: [1,0,1,0,1,0],                                     
+      111 -    upper: "坎", lower: "离",                                 
+      112 -    judgment: "既济，亨，小利贞，初吉终乱。",                 
+      113 -    image: "水在火上，既济，君子以思患而预防之。",            
+      114 -    meaning: "功成圆满、事已成就、防患未然",                  
+      115 -    keywords: ["圆满", "成就", "完成", "防患"],               
+      116 -    element: "水", fortune: "吉",                             
+      117 -  },                                                          
+      118 -  {                                                           
+      119 -    id: 64, name: "未济", pinyin: "wèi jì", symbol: "☲☵",     
+      120 -    lines: [0,1,0,1,0,1],                                     
+      121 -    upper: "离", lower: "坎",                                 
+      122 -    judgment: "未济，亨，小狐汔济，濡其尾，无攸利。",         
+      123 -    image: "火在水上，未济，君子以慎辨物居方。",              
+      124 -    meaning: "未竟之事、继续努力、前途光明",                  
+      125 -    keywords: ["未竟", "努力", "前途", "光明"],               
+      126 -    element: "火", fortune: "中",                             
+      127 -  },                                                          
+      128 -];                                                            
+      129 -                                                              
+      130 -export function getHexagramById(id: number): Hexagram | undefi
+          -ned {                                                         
+      131 -  return HEXAGRAMS.find((h) => h.id === id);                  
+        8 +// Legacy helper — randomly pick a hexagram                   
+        9 +import { ALL_HEXAGRAMS } from "./zhouyi/hexagrams-data";      
+       10 +export function getRandomHexagram() {                         
+       11 +  return ALL_HEXAGRAMS[Math.floor(Math.random() * ALL_HEXAGRAM
+          +S.length)];                                                   
+       12  }
+      133 -                                                              
+      134 -export function getRandomHexagram(): Hexagram {               
+      135 -  return HEXAGRAMS[Math.floor(Math.random() * HEXAGRAMS.length
+          -)];                                                           
+      136 -}                                                             
+      137 -                                                              
+      138 -export const FIVE_ELEMENTS = {                                
+      139 -  金: { color: "#d4af37", bg: "bg-yellow-50", text: "text-yell
+          -ow-700", border: "border-yellow-300" },                       
+      140 -  木: { color: "#22c55e", bg: "bg-green-50",  text: "text-gree
+          -n-700",  border: "border-green-300"  },                       
+      141 -  水: { color: "#3b82f6", bg: "bg-blue-50",   text: "text-blue
+          --700",   border: "border-blue-300"   },                       
+      142 -  火: { color: "#ef4444", bg: "bg-red-50",    text: "text-red-
+          -700",    border: "border-red-300"    },                       
+      143 -  土: { color: "#a16207", bg: "bg-amber-50",  text: "text-ambe
+          -r-700",  border: "border-amber-300"  },                       
+      144 -};                                                            
+
+● Now add FIVE_ELEMENTS to the trigrams export and fix hexagram-svg.tsx to use
+  binary instead of lines array:
+
+  Read 1 file (ctrl+o to expand)
+
+● Update(lib\zhouyi\trigrams.ts)
+  ⎿  Added 9 lines
+       89    木: "土", 土: "水", 水: "火", 火: "金", 金: "木",
+       90  };
+       91  
+       92 +/** Tailwind style map for UI rendering */                    
+       93 +export const FIVE_ELEMENTS: Record<ElementType, { color: strin
+          +g; bg: string; text: string; border: string }> = {            
+       94 +  金: { color: "#d4af37", bg: "bg-yellow-50", text: "text-yell
+          +ow-700", border: "border-yellow-300" },                       
+       95 +  木: { color: "#22c55e", bg: "bg-green-50",  text: "text-gree
+          +n-700",  border: "border-green-300"  },                       
+       96 +  水: { color: "#3b82f6", bg: "bg-blue-50",   text: "text-blue
+          +-700",   border: "border-blue-300"   },                       
+       97 +  火: { color: "#ef4444", bg: "bg-red-50",    text: "text-red-
+          +700",    border: "border-red-300"    },                       
+       98 +  土: { color: "#a16207", bg: "bg-amber-50",  text: "text-ambe
+          +r-700",  border: "border-amber-300"  },                       
+       99 +};                                                            
+      100 +                                                              
+      101  /** Score of el2 FROM el1's perspective (生+2, 克-2, 被生+1, 
+           被克-1, same+0) */
+      102  export function elementAffinity(el1: ElementType, el2: Element
+           Type): number {
+      103    if (el1 === el2) return 0;
+
+● Now fix hexagram-svg.tsx — the HexagramData uses binary (string) instead of
+  lines array:
+
+  Read 1 file (ctrl+o to expand)
+
+● Update(components\hexagram-svg.tsx)
+  ⎿  Added 1 line, removed 1 line
+      1  "use client";
+      2  
+      3  import { cn } from "@/lib/utils";
+      4 -import type { Hexagram } from "@/lib/hexagrams";                
+      4 +import type { HexagramData } from "@/lib/zhouyi/hexagrams-data";
+      5  
+      6  interface HexagramSVGProps {
+      7    hexagram: Hexagram;
+
+● Update(components\hexagram-svg.tsx)
+  ⎿  Added 1 line, removed 1 line
+       4  import type { HexagramData } from "@/lib/zhouyi/hexagrams-data"
+          ;
+       5  
+       6  interface HexagramSVGProps {
+       7 -  hexagram: Hexagram;                                          
+       7 +  hexagram: HexagramData;                                      
+       8    size?: number;
+       9    className?: string;
+      10    animated?: boolean;
+
+● Now replace hexagram.lines.map(...) with binary-string parsing:
+
+● Update(components\hexagram-svg.tsx)
+  ⎿  Added 4 lines, removed 5 lines
+      53            opacity="0.15"
+      54          />
+      55  
+      56 -        {/* Hexagram lines — bottom to top */}                 
+      57 -        {hexagram.lines.map((yang, i) => {                     
+      58 -          const y = startY + (5 - i) * (lineH + gap);          
+      56 +        {/* Hexagram lines — bottom to top (binary bit 0 = bott
+         +om) */}                                                        
+      57 +        {Array.from({ length: 6 }, (_, i) => {                 
+      58 +          const yang  = hexagram.binary[i] === "1"; // bit i = 
+         +line i from bottom                                             
+      59 +          const y     = startY + (5 - i) * (lineH + gap);      
+      60            const delay = animated ? `${i * 0.08}s` : "0s";
+      61            return yang ? (
+      61 -            /* Yang line — solid */                            
+      62              <rect
+      63                key={i}
+      64                x={x}
+     ...
+      70                style={animated ? { animation: `fadeIn 0.4s ${del
+          ay} both` } : undefined}
+      71              />
+      72            ) : (
+      73 -            /* Yin line — broken */                            
+      73              <g key={i} style={animated ? { animation: `fadeIn 0
+          .4s ${delay} both` } : undefined}>
+      74                <rect x={x} y={y} width={w * 0.42} height={lineH}
+           rx={lineH / 2} fill="#1a1a1a" />
+      75                <rect x={x + w * 0.58} y={y} width={w * 0.42} hei
+          ght={lineH} rx={lineH / 2} fill="#1a1a1a" />
+
+● Now fix tools page (uses cn locally, needs to import from lib):
+
+● Update(app\tools\page.tsx)
+  ⎿  Added 1 line
+      2  import { Footer } from "@/components/footer";
+      3  import { HexagramSVG } from "@/components/hexagram-svg";
+      4  import { HEXAGRAMS, FIVE_ELEMENTS } from "@/lib/hexagrams";
+      5 +import { cn } from "@/lib/utils";                               
+      6  import Link from "next/link";
+      7  import type { Metadata } from "next";
+      8  
+● Remove the duplicate local cn function at the bottom of tools/page.tsx:
+
+  Read 1 file (ctrl+o to expand)
+
+● Update(app\tools\page.tsx)
+  ⎿  Removed 3 lines
+      102    );
+      103  }
+      104  
+      105 -function cn(...classes: (string | false | undefined | null)[])
+          - {                                                            
+      106 -  return classes.filter(Boolean).join(" ");                   
+      107 -}                                                             
+
+● Now run the TypeScript check:
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● Two clean fixes needed. First the casting type issue:
+
+● Update(lib\zhouyi\casting.ts)
+  ⎿  Added 3 lines, removed 3 lines
+      41   *   9 (TTT old-yang)  prob 1/8
+      42   */
+      43  function castOneLine(rand: () => number): LineValue {
+      44 -  const coins = [rand(), rand(), rand()].map((r) => (r > 0.5 ? 
+         -3 : 2));                                                       
+      45 -  const sum = coins.reduce((a, b) => a + b, 0) as LineValue;   
+      46 -  return sum;                                                  
+      44 +  const coins: number[] = [rand(), rand(), rand()].map((r) => (
+         +r > 0.5 ? 3 : 2));                                             
+      45 +  const sum = coins[0] + coins[1] + coins[2];                  
+      46 +  return sum as LineValue;                                     
+      47  }
+      48  
+      49  export function castHexagram(seed?: number): CastResult {
+
+● Now fix the duplicate keys in strokes.ts — rewrite the STROKE_MAP without
+  duplicates:
+
+● Write(lib\zhouyi\strokes.ts)
+  ⎿  Added 51 lines, removed 56 lines
+       1  /**
+       2   * Chinese character stroke count database.
+       3 - * Covers the ~3000 most common characters used in Chinese name
+         -s.                                                             
+       3 + * Covers common characters used in Chinese names.             
+       4   * Used for 三才五格 (Three Powers / Five Pillars) numerology.
+       5   */
+       6  
+       7 -// Format: { char: strokes }                                   
+       7  const STROKE_MAP: Record<string, number> = {
+       8    // 1
+       9    "一":1,"乙":1,"了":1,
+      10    // 2
+      11    "二":2,"十":2,"人":2,"又":2,"力":2,"儿":2,"入":2,"八":2,"几":
+          2,"刀":2,
+      12    // 3
+      14 -  "三":3,"工":3,"土":3,"口":3,"山":3,"川":3,"千":3,"小":3,"丸":
+         -3,"飞":3,"马":3,                                               
+      13 +  "三":3,"工":3,"土":3,"口":3,"山":3,"川":3,"千":3,"小":3,"子":
+         +3,"飞":3,                                                      
+      14    // 4
+      16 -  "中":4,"文":4,"天":4,"元":4,"公":4,"云":4,"友":4,"心":4,"水":
+         -4,"木":4,"火":4,"月":4,"日":4,"父":4,"止":4,"王":4,"风":4,"内":
+         -4,"开":4,"夫":4,"太":4,"比":4,                                 
+      15 +  "中":4,"文":4,"天":4,"元":4,"公":4,"云":4,"友":4,"心":4,"水":
+         +4,"木":4,                                                      
+      16 +  "火":4,"月":4,"日":4,"父":4,"止":4,"王":4,"风":4,"内":4,"开":
+         +4,"夫":4,                                                      
+      17 +  "太":4,"比":4,"书":4,                                        
+      18    // 5
+      18 -  "主":5,"玉":5,"生":5,"北":5,"叶":5,"古":5,"石":5,"乐":5,"本":
+         -5,"东":5,"平":5,"付":5,"代":5,"兰":5,"立":5,"令":5,"白":5,"用":
+         -5,"永":5,"弘":5,"世":5,"以":5,                                 
+      19 +  "主":5,"玉":5,"生":5,"北":5,"叶":5,"古":5,"石":5,"乐":5,"本":
+         +5,"东":5,                                                      
+      20 +  "平":5,"付":5,"代":5,"兰":5,"立":5,"令":5,"白":5,"用":5,"永":
+         +5,"弘":5,                                                      
+      21 +  "世":5,"以":5,"冯":5,                                        
+      22    // 6
+      20 -  "安":6,"关":6,"合":6,"华":6,"光":6,"成":6,"百":6,"伟":6,"地":
+         -6,"在":6,"色":6,"有":6,"行":6,"当":6,"先":6,"兴":6,"汉":6,"江":
+         -6,"年":6,"网":6,"好":6,"如":6,"妃":6,                          
+      23 +  "安":6,"关":6,"合":6,"华":6,"光":6,"成":6,"百":6,"伟":6,"地":
+         +6,"在":6,                                                      
+      24 +  "色":6,"有":6,"行":6,"当":6,"先":6,"兴":6,"汉":6,"江":6,"年":
+         +6,"网":6,                                                      
+      25 +  "好":6,"如":6,"妃":6,"达":6,"许":6,"芷":6,                   
+      26    // 7
+      22 -  "志":7,"男":7,"花":7,"村":7,"我":7,"你":7,"体":7,"作":7,"何":
+         -7,"声":7,"君":7,"希":7,"来":7,"李":7,"材":7,"吴":7,"余":7,"改":
+         -7,"运":7,"形":7,                                               
+      27 +  "志":7,"男":7,"花":7,"村":7,"我":7,"你":7,"体":7,"作":7,"何":
+         +7,"声":7,                                                      
+      28 +  "君":7,"希":7,"来":7,"李":7,"材":7,"吴":7,"余":7,"改":7,"运":
+         +7,"形":7,                                                      
+      29 +  "张":7,"陈":7,"杨":7,"宋":7,"邓":7,                          
+      30    // 8
+      24 -  "明":8,"知":8,"青":8,"易":8,"金":8,"昌":8,"武":8,"岳":8,"英":
+         -8,"征":8,"泽":8,"学":8,"和":8,"宗":8,"国":8,"玫":8,"采":8,"妹":
+         -8,"定":8,"宝":8,"承":8,                                        
+      31 +  "明":8,"知":8,"青":8,"易":8,"金":8,"昌":8,"武":8,"岳":8,"英":
+         +8,"征":8,                                                      
+      32 +  "泽":8,"学":8,"和":8,"宗":8,"玫":8,"采":8,"妹":8,"定":8,"宝":
+         +8,"承":8,                                                      
+      33 +  "周":8,"林":8,"韵":8,"坤":8,"岚":8,                          
+      34    // 9
+      26 -  "美":9,"春":9,"南":9,"相":9,"思":9,"建":9,"度":9,"亮":9,"律":
+         -9,"品":9,"信":9,"保":9,"政":9,"珍":9,"前":9,"红":9,"洋":9,"泉":
+         -9,"音":9,"修":9,                                               
+      35 +  "美":9,"春":9,"南":9,"相":9,"思":9,"建":9,"度":9,"亮":9,"律":
+         +9,"品":9,                                                      
+      36 +  "信":9,"保":9,"政":9,"珍":9,"前":9,"红":9,"洋":9,"泉":9,"音":
+         +9,"修":9,                                                      
+      37 +  "赵":9,"胡":9,"昱":9,                                        
+      38    // 10
+      28 -  "真":10,"海":10,"高":10,"原":10,"根":10,"格":10,"特":10,"热":
+         -10,"起":10,"素":10,"桂":10,"益":10,"展":10,"积":10,"桐":10,"浩"
+         -:10,"家":10,"峰":10,"通":10,"茵":10,                           
+      39 +  "真":10,"海":10,"高":10,"原":10,"根":10,"格":10,"特":10,"热":
+         +10,"起":10,                                                    
+      40 +  "素":10,"桂":10,"益":10,"展":10,"积":10,"桐":10,"浩":10,"家":
+         +10,"峰":10,                                                    
+      41 +  "通":10,"茵":10,"徐":10,"孙":10,"郭":10,"唐":10,"宸":10,     
+      42    // 11
+      30 -  "清":11,"深":11,"理":11,"晨":11,"彩":11,"雪":11,"康":11,"健":
+         -11,"梁":11,"梦":11,"渔":11,"望":11,"从":11,"情":11,"乾":11,"旋"
+         -:11,"翊":11,"淳":11,                                           
+      43 +  "清":11,"深":11,"理":11,"晨":11,"彩":11,"雪":11,"康":11,"健":
+         +11,"梁":11,                                                    
+      44 +  "梦":11,"渔":11,"望":11,"从":11,"情":11,"乾":11,"旋":11,"翊":
+         +11,"淳":11,                                                    
+      45 +  "黄":11,"谢":11,"盛":11,                                     
+      46    // 12
+      32 -  "博":12,"景":12,"晴":12,"晶":12,"善":12,"喜":12,"富":12,"然":
+         -12,"寒":12,"道":12,"雅":12,"期":12,"裕":12,"智":12,"翔":12,"朝"
+         -:12,                                                           
+      47 +  "博":12,"景":12,"晴":12,"善":12,"喜":12,"富":12,"然":12,"寒":
+         +12,"道":12,                                                    
+      48 +  "雅":12,"期":12,"裕":12,"智":12,"翔":12,"朝":12,"韩":12,     
+      49    // 13
+      34 -  "嘉":13,"诗":13,"瑞":13,"源":13,"新":13,"谦":13,"意":13,"锦":
+         -13,"福":13,"路":13,"晶":13,"慈":13,"煜":13,"楠":13,            
+      50 +  "嘉":13,"诗":13,"瑞":13,"源":13,"新":13,"谦":13,"意":13,"锦":
+         +13,"福":13,                                                    
+      51 +  "路":13,"慈":13,"煜":13,"楠":13,"溪":13,"若":13,             
+      52    // 14
+      36 -  "静":14,"璇":14,"碧":14,"慧":14,"瑶":14,"爱":14,"境":14,"赫":
+         -14,                                                            
+      53 +  "静":14,"璇":14,"碧":14,"慧":14,"瑶":14,"爱":14,"境":14,"赫":
+         +14,"语":14,                                                    
+      54 +  "嫣":14,"婉":14,                                             
+      55    // 15
+      56    "潮":15,"霞":15,"德":15,"澄":15,"蕾":15,"范":15,
+      57    // 16
+      40 -  "燕":16,"颖":16,"凝":16,"澜":16,"霖":16,                     
+      58 +  "燕":16,"颖":16,"凝":16,"澜":16,"霖":16,"熙":16,             
+      59    // 17
+      42 -  "馨":17,"璐":17,"蕊":17,                                     
+      60 +  "馨":17,"璐":17,"蕊":17,"翼":17,"骞":17,                     
+      61    // 18
+      62    "藤":18,
+      63    // 19
+      64    "疆":19,
+      65    // 20
+      66    "灏":20,
+      49 -  // Common surnames                                           
+      50 -  "王":4,"张":7,"刘":6,"陈":7,"杨":7,"黄":11,"赵":9,"吴":7,"周"
+         -:8,                                                            
+      51 -  "徐":10,"孙":10,"马":10,"朱":6,"胡":9,"郭":10,"何":7,"高":10,
+         -"林":8,"郑":8,                                                 
+      52 -  "谢":12,"罗":8,"梁":11,"宋":7,"唐":10,"许":6,"韩":12,"冯":5,"
+         -邓":7,"曹":11,                                                 
+      53 -  // More given name chars                                     
+      54 -  "若":8,"溪":13,"芷":6,"书":4,"雅":12,"姝":8,"媛":12,"韵":13,"
+         -竹":6,                                                         
+      55 -  "岚":8,"嫣":14,"涵":11,"婉":11,"灵":7,"云":4,"鹤":21,"昱":9,"
+         -允":4,"熙":16,                                                 
+      56 -  "翼":17,"骞":17,"子":3,"泰":10,"盛":11,"达":6,"乾":11,"元":4,
+         -"坤":8,"恒":9,                                                 
+      57 -  "昭":9,"文":4,"宏":7,"远":7,"浩":10,"然":12,"修":9,          
+      58 -  "承":8,"乾":11,"明":8,"泽":8,"嘉":13,"瑞":13,"鹤":21,"昱":9,"
+         -允":4,"宸":10,                                                 
+      59 -  "骞":17,"诗":13,"涵":11,                                     
+      67 +  // Additional common name chars                              
+      68 +  "朱":6,"马":10,"何":7,"高":10,"郑":8,                        
+      69 +  "罗":8,"允":4,"晶":12,"泰":10,"恒":9,                        
+      70 +  "远":7,"文":4,"宏":7,"修":9,                                 
+      71 +  "子":3,"若":13,"书":4,                                       
+      72 +  "媛":12,"竹":6,"晓":10,"涵":11,"灵":7,                       
+      73 +  "晶":12,"萱":12,"梦":11,"佳":8,"雨":8,                       
+      74  };
+      75  
+      76  export function getStrokeCount(char: string): number {
+      63 -  return STROKE_MAP[char] ?? 8; // default to 8 for unknown cha
+         -rs                                                             
+      77 +  return STROKE_MAP[char] ?? 8;                                
+      78  }
+      79  
+      80  export function getNameStrokes(name: string): number[] {
+     ...
+       85    return getNameStrokes(name).reduce((a, b) => a + b, 0);
+       86  }
+       87  
+       74 -// ─── 三才五格 (Three Powers / Five Pillars) numerology ─────
+          -─────────────────                                             
+       88 +// ─── 三才五格 (Three Powers / Five Pillars) ────────────────
+          +──────────────────                                            
+       89  
+       76 -/**                                                           
+       77 - * 五格 for a full name (surname + given name):               
+       78 - * 天格 = surname total strokes + 1 (for single-char surname) 
+          -or just strokes (for 2+)                                      
+       79 - * 人格 = last char of surname + first char of given name     
+       80 - * 地格 = given name total strokes                            
+       81 - * 总格 = all strokes total                                   
+       82 - * 外格 = total - human grid (or surname first char if double 
+          -surname)                                                      
+       83 - */                                                           
+       90  export interface FiveGrids {
+       85 -  tianGe: number; // 天格                                     
+       86 -  renGe:  number; // 人格 (core — most influential)           
+       87 -  diGe:   number; // 地格                                     
+       88 -  zongGe: number; // 总格                                     
+       89 -  waiGe:  number; // 外格                                     
+       91 +  tianGe: number;                                             
+       92 +  renGe:  number;                                             
+       93 +  diGe:   number;                                             
+       94 +  zongGe: number;                                             
+       95 +  waiGe:  number;                                             
+       96  }
+       97  
+       92 -/** Map grid value to auspiciousness (simplified ji/xiong tabl
+          -e based on 81 numerology) */                                  
+       98  const AUSPICIOUS_NUMBERS = new Set([1,3,5,6,8,11,13,15,16,18,2
+           1,23,24,25,29,31,32,33,35,37,39,41,45,47,48,52,57,58,61,63,65,
+           67,68]);
+       99  const INAUSPICIOUS_NUMBERS = new Set([4,9,10,12,14,19,20,22,26
+           ,28,34,36,40,44,46,54,56,62,64,66]);
+      100  
+     ...
+      112    const surTotal  = surStrokes.reduce((a, b) => a + b, 0);
+      113    const nameTotal = nameStrokes.reduce((a, b) => a + b, 0);
+      114  
+      110 -  // 天格: single-surname gets +1 (virtual character), multi-s
+          -urname just sum                                               
+      115    const tianGe = surname.length === 1 ? surTotal + 1 : surTota
+           l;
+      112 -                                                              
+      113 -  // 人格: last stroke of surname + first stroke of given name
+      114 -  const renGe = surStrokes[surStrokes.length - 1] + (nameStrok
+          -es[0] ?? 0);                                                  
+      115 -                                                              
+      116 -  // 地格: given name total (single char given name gets +1 vi
+          -rtual)                                                        
+      117 -  const diGe = givenName.length === 1 ? nameTotal + 1 : nameTo
+          -tal;                                                          
+      118 -                                                              
+      119 -  // 总格: full name total                                    
+      116 +  const renGe  = surStrokes[surStrokes.length - 1] + (nameStro
+          +kes[0] ?? 0);                                                 
+      117 +  const diGe   = givenName.length === 1 ? nameTotal + 1 : name
+          +Total;                                                        
+      118    const zongGe = surTotal + nameTotal;
+      119 +  const waiGe  = Math.max(1, zongGe - renGe + 1);             
+      120  
+      122 -  // 外格: 总格 - 人格 + 1 (traditional formula)              
+      123 -  const waiGe = Math.max(1, zongGe - renGe + 1);              
+      124 -                                                              
+      121    return { tianGe, renGe, diGe, zongGe, waiGe };
+      122  }
+      123  
+      128 -/** Convert grid value to five element via 天干 cycle (1-10 → 
+          -木火土金水 × 2) */                                            
+      124  export function gridToElement(n: number): import("./trigrams")
+           .ElementType {
+      125    const elements: import("./trigrams").ElementType[] = ["木","
+           火","土","金","水"];
+      126    const idx = Math.floor(((n - 1) % 10) / 2);
+
+  Read 1 file, ran 1 shell command (ctrl+o to expand)
+
+● Update(lib\zhouyi\strokes.ts)
+  ⎿  Added 5 lines, removed 6 lines
+      64    "疆":19,
+      65    // 20
+      66    "灏":20,
+      67 -  // Additional common name chars                              
+      68 -  "朱":6,"马":10,"何":7,"高":10,"郑":8,                        
+      69 -  "罗":8,"允":4,"晶":12,"泰":10,"恒":9,                        
+      70 -  "远":7,"文":4,"宏":7,"修":9,                                 
+      71 -  "子":3,"若":13,"书":4,                                       
+      67 +  // Additional common name chars (no duplicates with above)   
+      68 +  "朱":6,"马":10,"郑":8,                                       
+      69 +  "罗":8,"允":4,"泰":10,                                       
+      70 +  "宏":7,                                                      
+      71    "媛":12,"竹":6,"晓":10,"涵":11,"灵":7,
+      73 -  "晶":12,"萱":12,"梦":11,"佳":8,"雨":8,                       
+      72 +  "萱":12,"佳":8,"雨":8,                                       
+      73  };
+      74  
+      75  export function getStrokeCount(char: string): number {
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● Zero errors. Run the full build:
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● Build passes. Now add the skills files and create the plans directory as
+  required by the task:
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● Write(skills\zhouyi-hexagram.md)
+  ⎿  Wrote 61 lines to skills\zhouyi-hexagram.md
+      1 # Skill: zhouyi-hexagram
+      2 
+      3 ## Purpose
+         Tang naming engine.
+      5 
+      6 ## Files
+      7 - `lib/zhouyi/trigrams.ts`      — 8 trigrams + Wu Xing constants
+      8 - `lib/zhouyi/hexagrams-data.ts`— All 64 hexagrams with full cult
+      9 - `lib/zhouyi/casting.ts`       — Coin method casting (seeded PRN
+        G)
+     … +57 lines (ctrl+o to expand)
+
+● Write(skills\name-generate.md)
+  ⎿  Wrote 84 lines to skills\name-generate.md
+       1 # Skill: name-generate
+       2 
+       4 Generate culturally rich Chinese names mapped to Zhou Yi hexagra
+         ms with multi-dimensional scoring.
+       5 
+       7 - `lib/zhouyi/bazi.ts`        — Eight Characters (八字) analysis
+       8 - `lib/zhouyi/strokes.ts`     — Stroke count + 三才五格 numerolo
+         gy
+      10 - `lib/zhouyi/name-mapping.ts`— Name pools + intelligent hexagra
+         m mapping
+     … +80 lines (ctrl+o to expand)
+
+● Write(plans\algorithm-roadmap.md)
+  ⎿  Wrote 99 lines to plans\algorithm-roadmap.md
+       1 # Algorithm Roadmap — 易名堂 Zhou Yi Engine
+       2 
+       4 
+       5 ### ✅ Phase 1: Core Algorithm Engine
+       6 - [x] **八卦/六十四卦数据** (`lib/zhouyi/trigrams.ts`, `hexagram
+       7   - All 8 trigrams with element, direction, season, animal, body
+         -part
+       8   - All 64 hexagrams with judgment (卦辞), image (象曰), keyword
+       9   - Binary representation for SVG rendering
+      10 - [x] **铜钱起卦法** (`lib/zhouyi/casting.ts`)
+     … +98 lines (ctrl+o to expand)
+
+● Final commit of all the algorithm work:
+
+  Committed 3f52b24, ran 1 shell command (ctrl+o to expand)
+
+● The git repo now has 3 commits and /ultraplan should work. Here's a summary of
+  everything delivered:
+
+  ---
+  What was built — Stage 2: Deep Zhou Yi Algorithm Engine
+
+  The project now has a production-quality algorithm library in lib/zhouyi/:
+
+  7 new algorithm files
+
+  ┌───────────────────┬──────────────────────────────────────────────────────┐
+  │       File        │                     What it does                     │
+  ├───────────────────┼──────────────────────────────────────────────────────┤
+  │ trigrams.ts       │ All 8 trigrams with element, direction, season,      │
+  │                   │ body-part, Wu Xing generation/overcome cycles        │
+  ├───────────────────┼──────────────────────────────────────────────────────┤
+  │ hexagrams-data.ts │ All 64 hexagrams (King Wen sequence) with 卦辞,      │
+  │                   │ 象曰, keywords, 五行, fortune rating                 │
+  ├───────────────────┼──────────────────────────────────────────────────────┤
+  │ casting.ts        │ Coin method (铜钱法) with Mulberry32 seeded PRNG —   │
+  │                   │ same user input → same hexagram every time           │
+  ├───────────────────┼──────────────────────────────────────────────────────┤
+  │                   │ Full Eight Characters (四柱八字):                    │
+  │ bazi.ts           │ year/month/day/hour pillars via Julian Day +         │
+  │                   │ Stem/Branch tables, 喜用神/忌神 derivation           │
+  ├───────────────────┼──────────────────────────────────────────────────────┤
+  │                   │ Stroke count DB + 三才五格 numerology                │
+  │ strokes.ts        │ (天格/人格/地格/总格/外格) with 81-number fortune    │
+  │                   │ table                                                │
+  ├───────────────────┼──────────────────────────────────────────────────────┤
+  │                   │ 5-dimension scorer (0-100 pts): numerology + wu xing │
+  │ scoring.ts        │  balance + hexagram fortune + phonetic + cultural    │
+  │                   │ keywords                                             │
+  ├───────────────────┼──────────────────────────────────────────────────────┤
+  │                   │ Intelligent mapping: hexagrams pre-ranked by bazi    │
+  │ name-mapping.ts   │ compatibility, per-name hexagram selection via       │
+  │                   │ seeded cast                                          │
+  └───────────────────┴──────────────────────────────────────────────────────┘
+
+  Algorithm flow
+
+  User input → analyzeBazi() → BaziChart { useful[], avoid[] }
+             → rankHexagrams() → top 32 hexagrams by element affinity
+             → for each name candidate:
+                 castPersonalHexagram() → deterministic CastResult
+                 scoreName() → 100-pt breakdown
+             → sorted NameResult[] with full breakdown shown in UI
+
+  /ultraplan is now unblocked
+
+  The git repo has 3 commits. You can retry /ultraplan — it will pick up from
+  the current codebase and can plan Phase 3 (AI integration, PWA, auth).
+
+✻ Brewed for 14m 26s
+
+※ recap: Building 易名堂, a Zhou Yi naming website in Next.js 15. The full algorithm engine (八字, 六十四卦, 三才五格 scoring) is complete and building cleanly. Next: run the dev server and test the naming flow end-to-end. (disable recaps in /config)
