@@ -23,10 +23,19 @@ const STYLE_OPTIONS = [
   { value: "grand",    label: "大气磅礴" },
 ];
 
+/** 十二时辰 → 代表小时（子时 23-1 取 0，依此类推） */
+const SHICHEN_HOURS: [string, number][] = [
+  ["子时(23-1)", 0], ["丑时(1-3)", 2], ["寅时(3-5)", 4], ["卯时(5-7)", 6],
+  ["辰时(7-9)", 8], ["巳时(9-11)", 10], ["午时(11-13)", 12], ["未时(13-15)", 14],
+  ["申时(15-17)", 16], ["酉时(17-19)", 18], ["戌时(19-21)", 20], ["亥时(21-23)", 22],
+];
+
 interface NamingFormProps {
   type: NamingType;
   onSubmit: (params: FormParams) => void;
   loading?: boolean;
+  initialSurname?: string;
+  initialIndustry?: string;
 }
 
 export interface FormParams {
@@ -41,14 +50,14 @@ export interface FormParams {
   style: string;
 }
 
-export function NamingForm({ type, onSubmit, loading = false }: NamingFormProps) {
-  const [surname,    setSurname]    = useState("");
+export function NamingForm({ type, onSubmit, loading = false, initialSurname = "", initialIndustry = "" }: NamingFormProps) {
+  const [surname,    setSurname]    = useState(initialSurname);
   const [showSurList, setShowSurList] = useState(false);
   const [gender,     setGender]     = useState<"male" | "female" | "neutral">("neutral");
   const [birthDate,  setBirthDate]  = useState("");
   const [birthTime,  setBirthTime]  = useState("");
   const [birthPlace, setBirthPlace] = useState("");
-  const [industry,   setIndustry]   = useState("");
+  const [industry,   setIndustry]   = useState(initialIndustry);
   const [keywords,   setKeywords]   = useState<string[]>([]);
   const [wordCount,  setWordCount]  = useState(2);
   const [style,      setStyle]      = useState("classic");
@@ -209,8 +218,8 @@ export function NamingForm({ type, onSubmit, loading = false }: NamingFormProps)
               className="w-full px-3 py-2.5 rounded-xl border border-rice-300 bg-white text-sm text-ink-800 focus:outline-none focus:ring-2 focus:ring-gold-300 transition-all"
             >
               <option value="">选择时辰</option>
-              {["子时(23-1)","丑时(1-3)","寅时(3-5)","卯时(5-7)","辰时(7-9)","巳时(9-11)","午时(11-13)","未时(13-15)","申时(15-17)","酉时(17-19)","戌时(19-21)","亥时(21-23)"].map((t) => (
-                <option key={t} value={t}>{t}</option>
+              {SHICHEN_HOURS.map(([label, hour]) => (
+                <option key={label} value={String(hour)}>{label}</option>
               ))}
             </select>
           </div>
@@ -241,30 +250,32 @@ export function NamingForm({ type, onSubmit, loading = false }: NamingFormProps)
         </div>
       </div>
 
-      {/* Word count */}
-      <div>
-        <label className="block text-sm font-medium text-ink-700 mb-2">
-          名字字数
-          <span className="ml-2 text-gold-500 font-bold">{wordCount}字</span>
-        </label>
-        <div className="flex gap-2">
-          {[1,2,3].map((n) => (
-            <button
-              key={n}
-              type="button"
-              onClick={() => setWordCount(n)}
-              className={cn(
-                "flex-1 py-2 rounded-xl text-sm font-medium border transition-all",
-                wordCount === n
-                  ? "bg-gold-400 text-white border-gold-400"
-                  : "bg-white text-ink-600 border-rice-300 hover:border-gold-300"
-              )}
-            >
-              {n}字名
-            </button>
-          ))}
+      {/* Word count (baby only — business pools have fixed-length names) */}
+      {isBaby && (
+        <div>
+          <label className="block text-sm font-medium text-ink-700 mb-2">
+            名字字数
+            <span className="ml-2 text-gold-500 font-bold">{wordCount}字</span>
+          </label>
+          <div className="flex gap-2">
+            {[1,2].map((n) => (
+              <button
+                key={n}
+                type="button"
+                onClick={() => setWordCount(n)}
+                className={cn(
+                  "flex-1 py-2 rounded-xl text-sm font-medium border transition-all",
+                  wordCount === n
+                    ? "bg-gold-400 text-white border-gold-400"
+                    : "bg-white text-ink-600 border-rice-300 hover:border-gold-300"
+                )}
+              >
+                {n === 1 ? "单字名" : "双字名"}
+              </button>
+            ))}
+          </div>
         </div>
-      </div>
+      )}
 
       {/* Style */}
       <div>

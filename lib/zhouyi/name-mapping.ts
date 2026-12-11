@@ -123,6 +123,16 @@ const BABY_POOL_MALE: NameCandidate[] = [
   { given:"恒志", pinyin:"héng zhì", poetry:"恒心成大业，志在千里", poetrySource:"古语", gender:"male", keywords:["坚韧","志向","恒心"] },
   { given:"晨曦", pinyin:"chén xī", poetry:"晨兴理荒秽，带月荷锄归", poetrySource:"陶渊明《归园田居》", gender:"male", keywords:["勤奋","希望","光明"] },
   { given:"海鑫", pinyin:"hǎi xīn", poetry:"百川东到海，何时复西归", poetrySource:"汉乐府", gender:"male", keywords:["宽广","富贵","进取"] },
+  { given:"宸", pinyin:"chén", poetry:"宸极垂拱，万国咸宁", poetrySource:"唐·王勃", gender:"male", keywords:["尊贵","领导","光明"] },
+  { given:"珩", pinyin:"héng", poetry:"玉珩温润，君子比德", poetrySource:"《礼记》", gender:"male", keywords:["文雅","美德","温润"] },
+  { given:"睿", pinyin:"ruì", poetry:"睿哲文明，温恭允塞", poetrySource:"《尚书·舜典》", gender:"male", keywords:["智慧","明达","聪颖"] },
+  { given:"谦", pinyin:"qiān", poetry:"谦谦君子，卑以自牧", poetrySource:"《易经·谦卦》", gender:"male", keywords:["谦逊","儒雅","品德"] },
+  { given:"骁", pinyin:"xiāo", poetry:"骁腾有如此，万里可横行", poetrySource:"杜甫《房兵曹胡马》", gender:"male", keywords:["豪迈","勇健","进取"] },
+  { given:"靖", pinyin:"jìng", poetry:"靖共尔位，好是正直", poetrySource:"《诗经·小雅·小明》", gender:"male", keywords:["安宁","正直","安定"] },
+  { given:"朗", pinyin:"lǎng", poetry:"天朗气清，惠风和畅", poetrySource:"王羲之《兰亭集序》", gender:"male", keywords:["开朗","明亮","豁达"] },
+  { given:"卓", pinyin:"zhuó", poetry:"如有所立，卓尔", poetrySource:"《论语·子罕》", gender:"male", keywords:["卓越","超群","上进"] },
+  { given:"川", pinyin:"chuān", poetry:"河海不择细流，故能就其深", poetrySource:"李斯《谏逐客书》", gender:"male", keywords:["宽广","包容","进取"] },
+  { given:"立", pinyin:"lì", poetry:"吾十有五而志于学，三十而立", poetrySource:"《论语·为政》", gender:"male", keywords:["自立","担当","成长"] },
 ];
 
 const BABY_POOL_FEMALE: NameCandidate[] = [
@@ -141,6 +151,16 @@ const BABY_POOL_FEMALE: NameCandidate[] = [
   { given:"佳颖", pinyin:"jiā yǐng", poetry:"佳人胜似春风暖，颖悟聪慧众人仰", poetrySource:"古语", gender:"female", keywords:["聪明","美丽","才华"] },
   { given:"雨桐", pinyin:"yǔ tóng", poetry:"梧桐更兼细雨，到黄昏点点滴滴", poetrySource:"李清照《声声慢》", gender:"female", keywords:["诗意","温柔","坚韧"] },
   { given:"乐晴", pinyin:"lè qíng", poetry:"天晴人欢乐，风光好日情", poetrySource:"古语", gender:"female", keywords:["活泼","开朗","健康"] },
+  { given:"芷", pinyin:"zhǐ", poetry:"沅有芷兮澧有兰，思公子兮未敢言", poetrySource:"屈原《湘夫人》", gender:"female", keywords:["清雅","芬芳","品德"] },
+  { given:"瑶", pinyin:"yáo", poetry:"瑶池阿母绮窗开，黄竹歌声动地哀", poetrySource:"李商隐《瑶池》", gender:"female", keywords:["温婉","美好","高贵"] },
+  { given:"婉", pinyin:"wǎn", poetry:"有美一人，清扬婉兮", poetrySource:"《诗经·野有蔓草》", gender:"female", keywords:["温柔","文雅","静美"] },
+  { given:"汐", pinyin:"xī", poetry:"烟波浩渺，潮汐往复", poetrySource:"古语", gender:"female", keywords:["灵动","清雅","自然"] },
+  { given:"宁", pinyin:"níng", poetry:"非淡泊无以明志，非宁静无以致远", poetrySource:"诸葛亮《诫子书》", gender:"female", keywords:["安宁","淡泊","从容"] },
+  { given:"伊", pinyin:"yī", poetry:"所谓伊人，在水一方", poetrySource:"《诗经·秦风·蒹葭》", gender:"female", keywords:["温柔","美好","诗意"] },
+  { given:"昕", pinyin:"xīn", poetry:"昕，旦明，日将出也", poetrySource:"《说文解字》", gender:"female", keywords:["光明","朝气","希望"] },
+  { given:"悦", pinyin:"yuè", poetry:"学而时习之，不亦说乎", poetrySource:"《论语·学而》", gender:"female", keywords:["喜悦","开朗","和悦"] },
+  { given:"清", pinyin:"qīng", poetry:"明月松间照，清泉石上流", poetrySource:"王维《山居秋暝》", gender:"female", keywords:["清雅","纯净","高洁"] },
+  { given:"琳", pinyin:"lín", poetry:"琳珉昆吾，璆琳琅玕", poetrySource:"司马相如《子虚赋》", gender:"female", keywords:["温润","美好","珍贵"] },
 ];
 
 const COMPANY_POOL: NameCandidate[] = [
@@ -165,6 +185,8 @@ const SHOP_POOL: NameCandidate[] = [
   { given:"福运祥", pinyin:"fú yùn xiáng", poetry:"福星高照运亨通，祥云瑞气绕家门", poetrySource:"古语", gender:"neutral", keywords:["福气","吉祥","幸运"] },
   { given:"尚品居", pinyin:"shàng pǐn jū", poetry:"居高声自远，非是藉秋风", poetrySource:"虞世南《蝉》", gender:"neutral", keywords:["品质","高端","居所"] },
   { given:"和悦坊", pinyin:"hé yuè fāng", poetry:"和气生财，悦心顺意", poetrySource:"古语", gender:"neutral", keywords:["和谐","喜悦","财运"] },
+  { given:"兰亭序", pinyin:"lán tíng xù", poetry:"兰亭雅集，曲水流觞", poetrySource:"王羲之《兰亭集序》", gender:"neutral", keywords:["文雅","雅致","品味"] },
+  { given:"万利来", pinyin:"wàn lì lái", poetry:"万商云集，利达四方", poetrySource:"古语", gender:"neutral", keywords:["富贵","吉祥","财运"] },
 ];
 
 const WEBSITE_POOL: NameCandidate[] = [
@@ -172,6 +194,12 @@ const WEBSITE_POOL: NameCandidate[] = [
   { given:"易网天下", pinyin:"yì wǎng tiān xià", poetry:"天下为公，周易通达", poetrySource:"古语", gender:"neutral", keywords:["通达","周易","天下"] },
   { given:"明道云", pinyin:"míng dào yún", poetry:"道可道，非常道", poetrySource:"老子《道德经》", gender:"neutral", keywords:["光明","道路","云端"] },
   { given:"泰云科技", pinyin:"tài yún kē jì", poetry:"泰道大通，云端无界", poetrySource:"《易经》", gender:"neutral", keywords:["通泰","云端","科技"] },
+  { given:"云策网络", pinyin:"yún cè wǎng luò", poetry:"谋定而后动，策行于云端", poetrySource:"古语", gender:"neutral", keywords:["智慧","网络","云端"] },
+  { given:"星链互联", pinyin:"xīng liàn hù lián", poetry:"星辰大海，互联互通", poetrySource:"古语", gender:"neutral", keywords:["连接","创新","科技"] },
+  { given:"知行互联", pinyin:"zhī xíng hù lián", poetry:"知是行之始，行是知之成", poetrySource:"王阳明", gender:"neutral", keywords:["智慧","实践","互联"] },
+  { given:"万象云图", pinyin:"wàn xiàng yún tú", poetry:"万象更新，云图万里", poetrySource:"古语", gender:"neutral", keywords:["包容","创新","云端"] },
+  { given:"启明数科", pinyin:"qǐ míng shù kē", poetry:"启明东升，照耀四方", poetrySource:"古语", gender:"neutral", keywords:["光明","创新","科技"] },
+  { given:"慧联云", pinyin:"huì lián yún", poetry:"慧心通万物，联云达四方", poetrySource:"古语", gender:"neutral", keywords:["智慧","连接","云端"] },
 ];
 
 // ─── Main API ──────────────────────────────────────────────────────────────
@@ -189,6 +217,27 @@ export function selectCandidatePool(
   }
 }
 
+/** Deterministic PRNG (Mulberry32) for reproducible candidate shuffling. */
+function mulberry32(seed: number) {
+  return function () {
+    let t = (seed += 0x6d2b79f5);
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+/** Seeded Fisher–Yates shuffle — deterministic for a given seed. */
+function seededShuffle<T>(items: T[], seed: number): T[] {
+  const arr = [...items];
+  const rand = mulberry32(seed >>> 0);
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(rand() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
 export function generateMappedNames(
   type:     "baby" | "company" | "shop" | "website" | "test",
   surname:  string,
@@ -196,18 +245,25 @@ export function generateMappedNames(
   keywords: string[],
   gender:   "male" | "female" | "neutral",
   count:    number = 10,
+  wordCount?: number,
+  round:    number = 0,
 ): NameWithHexagram[] {
-  const pool    = selectCandidatePool(type, gender);
+  let pool = selectCandidatePool(type, gender);
+
+  // Honor requested given-name length (baby only). Return only matching
+  // candidates rather than silently mixing different lengths.
+  if (type === "baby" && wordCount && wordCount > 0) {
+    const exact = pool.filter((c) => c.given.length === wordCount);
+    if (exact.length > 0) pool = exact;
+  }
+
   const ranked  = rankHexagrams(bazi, keywords);
 
-  // Shuffle pool deterministically
+  // Deterministic shuffle; `round` varies the order per "换一批".
   const surSeed = surname.split("").reduce((h, c) => ((h << 5) - h + c.charCodeAt(0)) | 0, 0);
-  const shuffled = [...pool].sort(() => {
-    let r = (surSeed * 9301 + 49297) % 233280;
-    return (r / 233280) - 0.5;
-  });
+  const shuffled = seededShuffle(pool, surSeed + round * 0x9e3779b9);
 
-  const selected = shuffled.slice(0, count);
+  const selected = shuffled.slice(0, Math.min(count, shuffled.length));
 
   return selected.map((candidate, i) => {
     const fullName  = isBizType(type) ? candidate.given : `${surname}${candidate.given}`;
@@ -218,7 +274,7 @@ export function generateMappedNames(
       givenName,
       hexagram,
       bazi,
-      keywords.length > 0 ? keywords : candidate.keywords,
+      [...new Set([...keywords, ...candidate.keywords])],
     );
 
     return {

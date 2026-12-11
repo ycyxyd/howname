@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Copy, Heart, Share2, ChevronDown, ChevronUp, Check } from "lucide-react";
+import { Copy, Heart, Share2, ChevronDown, ChevronUp, Check, AlertTriangle, BookOpen, ThumbsUp } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { HexagramSVG, ScoreRing } from "./hexagram-svg";
 import { FIVE_ELEMENTS } from "@/lib/zhouyi";
@@ -199,7 +199,91 @@ export function NameCard({ result, index, onSave, saved = false }: NameCardProps
             </div>
           </div>
 
+           {/* 字源解析 */}
+          {result.charAnalysis && result.charAnalysis.length > 0 && (
+            <div>
+              <div className="flex items-center gap-1.5 text-xs font-semibold text-ink-600 mb-2">
+                <BookOpen className="w-3.5 h-3.5 text-gold-500" />
+                字源解析 · 古籍出处
+              </div>
+              <div className="space-y-2">
+                {result.charAnalysis.map((ca) => {
+                  const s = FIVE_ELEMENTS[ca.wuxing];
+                  return (
+                    <div key={ca.char} className="bg-white rounded-xl p-3.5 border border-rice-200">
+                      <div className="flex items-center gap-2 flex-wrap mb-1">
+                        <span className="font-serif font-bold text-xl text-ink-800">{ca.char}</span>
+                        <span className="text-xs text-ink-400">{ca.pinyin}</span>
+                        <span className={cn("text-[10px] px-1.5 py-0.5 rounded-full font-medium", s.bg, s.text, s.border)}>
+                          {ca.wuxing}行
+                        </span>
+                        <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-rice-200 text-ink-500">
+                          {ca.strokes}画
+                        </span>
+                        {ca.tags?.map((t) => (
+                          <span key={t} className="text-[10px] px-1.5 py-0.5 rounded-full bg-rice-100 text-ink-500">
+                            {t}
+                          </span>
+                        ))}
+                      </div>
+                      <p className="text-xs text-ink-700 leading-relaxed mb-1">{ca.meaning}</p>
+                      {ca.source && (
+                        <blockquote className="border-l-2 border-gold-300 pl-2 mb-1">
+                          {ca.sourceText && (
+                            <p className="text-[11px] font-serif text-ink-600 italic leading-relaxed">
+                              「{ca.sourceText}」
+                            </p>
+                          )}
+                          <div className="text-[10px] text-gold-600 mt-0.5">—— {ca.source}</div>
+                        </blockquote>
+                      )}
+                      {ca.baziBonus && (
+                        <div className="flex items-start gap-1 mt-1.5 text-[11px] text-green-700 bg-green-50 rounded-lg px-2 py-1.5">
+                          <ThumbsUp className="w-3 h-3 flex-shrink-0 mt-0.5" />
+                          <span>{ca.baziBonus}</span>
+                        </div>
+                      )}
+                      {ca.avoid && ca.avoid.length > 0 && (
+                        <div className="mt-1.5 text-[11px] text-amber-700 bg-amber-50 rounded-lg px-2 py-1.5 space-y-1">
+                          {ca.avoid.map((n, i) => (
+                            <div key={i} className="flex items-start gap-1">
+                              <AlertTriangle className="w-3 h-3 flex-shrink-0 mt-0.5" />
+                              <span>
+                                <span className="font-semibold">{n.title}：</span>
+                                {n.detail}
+                                {n.source && <span className="text-amber-600">（{n.source}）</span>}
+                              </span>
+                            </div>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+          {/* 避讳提示汇总 */}
+          {result.avoidNotes && result.avoidNotes.length > 0 && (
+            <div className="rounded-xl border border-amber-200 bg-amber-50/70 p-4">
+              <div className="flex items-center gap-1.5 text-xs font-semibold text-amber-700 mb-2">
+                <AlertTriangle className="w-3.5 h-3.5" />
+                避讳与不宜提示
+              </div>
+              <div className="space-y-2">
+                {result.avoidNotes.map((n, i) => (
+                  <div key={i} className="text-xs text-amber-800 leading-relaxed">
+                    <span className="font-semibold">「{n.char}」· {n.title}：</span>
+                    {n.detail}
+                    {n.source && <span className="text-[10px] text-amber-600">（依据：{n.source}）</span>}
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
           {/* Poetry */}
+
           <div className="bg-white rounded-xl p-4 border border-rice-200">
             <div className="text-xs font-semibold text-gold-600 mb-2">诗词出处</div>
             <blockquote className="text-sm font-serif text-ink-800 italic leading-relaxed">

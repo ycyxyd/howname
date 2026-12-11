@@ -1,0 +1,7 @@
+{
+  "string": [
+    { "name": "module_desc", "value": "易名堂主模块" },
+    { "name": "EntryAbility_desc", "value": "周易智慧起名" },
+    { "name": "EntryAbility_label", "value": "易名堂" }
+  ]
+}

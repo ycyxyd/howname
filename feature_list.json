@@ -1,6 +1,6 @@
 {
   "project": "易名堂 (Yi Ming Tang)",
-  "version": "0.1.0",
+  "version": "0.3.0",
   "stack": {
     "framework": "Next.js 15 (App Router)",
     "language": "TypeScript",
@@ -87,6 +87,20 @@
         "path": "public/manifest.json",
         "status": "complete",
         "description": "可安装PWA配置"
+      },
+      {
+        "id": "F019",
+        "name": "周易起名引擎",
+        "path": "lib/zhouyi/",
+        "status": "complete",
+        "description": "64卦全量数据、铜钱起卦、八字喜用神、三才五格、纳音五行、十神、梅花易数、七维评分与名字候选池映射"
+      },
+      {
+        "id": "F020",
+        "name": "测名打分接入引擎",
+        "path": "app/test/page.tsx",
+        "status": "complete",
+        "description": "测名页由随机mock改为引擎确定性起卦与七维评分，同输入同结果"
       }
     ],
     "planned": [

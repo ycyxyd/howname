@@ -1,11 +1,25 @@
 "use client";
 
 import { useState } from "react";
-import { FileText, Download, RefreshCw, CheckCircle2, AlertCircle } from "lucide-react";
+import { FileText, Download, RefreshCw, CheckCircle2, AlertCircle, AlertTriangle } from "lucide-react";
 import { Navigation } from "@/components/navigation";
 import { Footer } from "@/components/footer";
 import { HexagramSVG, ScoreRing } from "@/components/hexagram-svg";
-import { HEXAGRAMS, FIVE_ELEMENTS } from "@/lib/hexagrams";
+import { FIVE_ELEMENTS } from "@/lib/hexagrams";
+import {
+  TRIGRAMS,
+  buildUserSeed,
+  castPersonalHexagram,
+  computeFiveGrids,
+  gridToElement,
+  scoreName,
+  getNameStrokes,
+  analyzeNameCharacters,
+  type AvoidNote,
+  type CharAnalysis,
+  type ElementType,
+  type HexagramData,
+} from "@/lib/zhouyi";
 import { cn } from "@/lib/utils";
 
 interface TestReport {
@@ -13,37 +27,70 @@ interface TestReport {
   surname: string;
   totalScore: number;
   dimensions: { label: string; score: number; desc: string }[];
-  hexagram: typeof HEXAGRAMS[0];
+  hexagram: HexagramData;
   wuxingBalance: { el: "金" | "木" | "水" | "火" | "土"; value: number }[];
+  charAnalysis: CharAnalysis[];
+  avoidNotes: AvoidNote[];
   summary: string;
   suggestion: string;
 }
 
 async function runTest(fullName: string): Promise<TestReport> {
-  await new Promise((r) => setTimeout(r, 2000));
-  const hex    = HEXAGRAMS[fullName.charCodeAt(0) % HEXAGRAMS.length];
-  const base   = 70 + (fullName.length * 5) % 25;
+  await new Promise((r) => setTimeout(r, 1200));
+  const surname   = fullName[0];
+  const givenName = fullName.slice(1);
+
+  // Deterministic hexagram derived from the name itself — same name, same result.
+  const seed  = buildUserSeed(surname, givenName, "");
+  const cast  = castPersonalHexagram(surname, "", [], seed);
+  const hex   = cast.originalHex;
+  const detail = scoreName(surname, givenName, hex, null, []);
+
+  // Normalize per-dimension scores (each measured against its own max) to 0-100.
+  const dimensions = detail.breakdown.map((b) => ({
+    label: b.label,
+    score: Math.round((b.score / Math.max(b.max, 1)) * 100),
+    desc:  b.detail,
+  }));
+
+  // Wu xing distribution from hexagram trigrams + five grids (deterministic).
+  const elements: ElementType[] = [
+    hex.element,
+    TRIGRAMS[hex.lower].element,
+    TRIGRAMS[hex.upper].element,
+  ];
+  const grids = computeFiveGrids(surname, givenName);
+  elements.push(
+    gridToElement(grids.renGe),
+    gridToElement(grids.diGe),
+    gridToElement(grids.zongGe),
+  );
+  const counts: Record<ElementType, number> = { 金: 0, 木: 0, 水: 0, 火: 0, 土: 0 };
+  elements.forEach((el) => { counts[el] += 1; });
+  const wuxingBalance = (["金", "木", "水", "火", "土"] as const).map((el) => ({
+    el,
+    value: Math.round((counts[el] / Math.max(elements.length, 1)) * 100),
+  }));
+
+  const topDim = dimensions.reduce((best, d) => (d.score > best.score ? d : best), dimensions[0]);
+
+  // 字源与避讳分析（无生辰信息时跳过忌神五行判断）
+  const { analyses: charAnalysis, avoidNotes } = analyzeNameCharacters(
+    givenName.split("").map((ch) => ({ char: ch, strokes: getNameStrokes(ch)[0] })),
+    null,
+  );
+
   return {
-    name: fullName.slice(1),
-    surname: fullName[0],
-    totalScore: base,
-    dimensions: [
-      { label: "音律和谐", score: base - 2 + Math.floor(Math.random() * 10), desc: "名字音节搭配和谐，朗朗上口，易于记忆与传播。" },
-      { label: "五行平衡", score: base - 5 + Math.floor(Math.random() * 10), desc: "五行相生，金木水火土配比较为均衡，整体运势稳定。" },
-      { label: "文化寓意", score: base + Math.floor(Math.random() * 8),       desc: "名字蕴含积极的文化寓意，出典有据，寓意深远美好。" },
-      { label: "卦象吉凶", score: hex.fortune === "大吉" ? 95 : hex.fortune === "吉" ? 85 : 70, desc: `对应${hex.name}卦，${hex.judgment.slice(0, 20)}` },
-      { label: "笔画数理", score: base - 3 + Math.floor(Math.random() * 8),  desc: "笔画总数符合传统数理吉数，书写美观大方。" },
-    ],
+    name: givenName,
+    surname,
+    totalScore: detail.total,
+    dimensions,
     hexagram: hex,
-    wuxingBalance: [
-      { el: "金", value: 65 + Math.floor(Math.random() * 30) },
-      { el: "木", value: 55 + Math.floor(Math.random() * 35) },
-      { el: "水", value: 70 + Math.floor(Math.random() * 25) },
-      { el: "火", value: 50 + Math.floor(Math.random() * 40) },
-      { el: "土", value: 60 + Math.floor(Math.random() * 35) },
-    ],
-    summary: `${fullName}整体来看，音律流畅，文化底蕴深厚，对应${hex.name}卦（${hex.pinyin}），寓意${hex.meaning.split("、")[0]}。`,
-    suggestion: "此名可作为备选，若追求更完美的匹配，可适当调整其中一字以进一步提升五行平衡度。名字只是一个美好的开端，个人品德与努力才是成就的关键。",
+    wuxingBalance,
+    charAnalysis,
+    avoidNotes,
+    summary: `「${fullName}」综合评分 ${detail.total} 分，对应${hex.name}卦（${hex.pinyin}）。${hex.meaning}`,
+    suggestion: `本名在「${topDim.label}」维度表现最佳（${topDim.score}分），其余维度可作调名参考。名字蕴含文化祝愿，仅供参考，个人品德与努力才是成就的根本。`,
   };
 }
 
@@ -225,6 +272,75 @@ export default function TestPage() {
                   })}
                 </div>
               </div>
+
+              {/* 字源解析 */}
+              <div className="bg-white rounded-2xl border border-rice-200 shadow-card p-6">
+                <h3 className="font-semibold text-ink-800 mb-5 flex items-center gap-2">
+                  <span className="w-3 h-px bg-purple-400 inline-block" />
+                  字源解析 · 古籍出处
+                </h3>
+                <div className="space-y-3">
+                  {report.charAnalysis.map((ca) => {
+                    const style = FIVE_ELEMENTS[ca.wuxing];
+                    return (
+                      <div key={ca.char} className="rounded-xl border border-rice-200 bg-rice-50/40 p-3.5">
+                        <div className="flex items-center gap-2 flex-wrap mb-1">
+                          <span className="font-serif font-bold text-xl text-ink-800">{ca.char}</span>
+                          <span className="text-xs text-ink-400">{ca.pinyin}</span>
+                          <span className={cn("text-[10px] px-1.5 py-0.5 rounded-full font-medium", style.bg, style.text, style.border)}>
+                            {ca.wuxing}行
+                          </span>
+                          <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-rice-200 text-ink-500">
+                            {ca.strokes}画
+                          </span>
+                          {ca.tags?.map((t) => (
+                            <span key={t} className="text-[10px] px-1.5 py-0.5 rounded-full bg-rice-100 text-ink-500">{t}</span>
+                          ))}
+                        </div>
+                        <p className="text-xs text-ink-700 leading-relaxed mb-1">{ca.meaning}</p>
+                        {ca.source && (
+                          <blockquote className="border-l-2 border-gold-300 pl-2">
+                            {ca.sourceText && (
+                              <p className="text-[11px] font-serif text-ink-600 italic leading-relaxed">「{ca.sourceText}」</p>
+                            )}
+                            <div className="text-[10px] text-gold-600 mt-0.5">—— {ca.source}</div>
+                          </blockquote>
+                        )}
+                        {ca.avoid && ca.avoid.length > 0 && (
+                          <div className="mt-1.5 text-[11px] text-amber-700 bg-amber-50 rounded-lg px-2 py-1.5 space-y-1">
+                            {ca.avoid.map((n, i) => (
+                              <div key={i} className="flex items-start gap-1">
+                                <AlertTriangle className="w-3 h-3 flex-shrink-0 mt-0.5" />
+                                <span><span className="font-semibold">{n.title}：</span>{n.detail}{n.source && <span className="text-amber-600">（{n.source}）</span>}</span>
+                              </div>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* 避讳与不宜提示 */}
+              {report.avoidNotes.length > 0 && (
+                <div className="rounded-2xl border border-amber-200 bg-amber-50/70 p-6">
+                  <h3 className="font-semibold text-amber-700 mb-4 flex items-center gap-2">
+                    <AlertTriangle className="w-4 h-4" />
+                    避讳与不宜提示
+                  </h3>
+                  <div className="space-y-2">
+                    {report.avoidNotes.map((n, i) => (
+                      <div key={i} className="text-xs text-amber-800 leading-relaxed">
+                        <span className="font-semibold">「{n.char}」· {n.title}：</span>
+                        {n.detail}
+                        {n.source && <span className="text-[10px] text-amber-600">（依据：{n.source}）</span>}
+                      </div>
+                    ))}
+                  </div>
+                  <p className="text-[10px] text-amber-500 mt-3">以上为传统文化中的避讳参考，仅供参考，不构成判断依据。</p>
+                </div>
+              )}
 
               {/* Hexagram analysis */}
               <div className="bg-white rounded-2xl border border-rice-200 shadow-card p-6">

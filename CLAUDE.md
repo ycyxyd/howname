@@ -31,8 +31,9 @@ Users can generate names for babies, companies, shops, and websites with cultura
 | `components/hexagram-svg.tsx`   | Hexagram, YinYang, ScoreRing SVG components |
 | `components/navigation.tsx`     | Responsive nav + mobile bottom tab |
 | `components/footer.tsx`         | Site footer |
-| `lib/hexagrams.ts`              | 64 hexagram data + FIVE_ELEMENTS constants |
-| `lib/naming.ts`                 | Name generation mock logic |
+| `lib/zhouyi/`                   | Zhou Yi engine — hexagram data, casting, bazi, strokes, scoring, name mapping |
+| `lib/hexagrams.ts`              | Compatibility shim re-exporting hexagram data + FIVE_ELEMENTS |
+| `lib/naming.ts`                 | Name generation facade wrapping the Zhou Yi engine |
 | `lib/utils.ts`                  | `cn()` utility and helpers |
 
 ## Feature Tracking
@@ -53,7 +54,10 @@ See `feature_list.json` for done/planned features.
 4. Add route to `components/navigation.tsx` NAV_ITEMS
 
 ### Adding a hexagram
-Edit `lib/hexagrams.ts` → `HEXAGRAMS` array. Follow the `Hexagram` interface exactly.
+Edit `lib/zhouyi/hexagrams-data.ts` → `ALL_HEXAGRAMS` array. Follow the `HexagramData` interface exactly.
+
+### Adding a name candidate
+Edit `lib/zhouyi/name-mapping.ts` → `BABY_POOL_MALE` / `BABY_POOL_FEMALE` / `COMPANY_POOL` / `SHOP_POOL` / `WEBSITE_POOL`. Each pool should keep ≥10 candidates so all naming types return ≥10 results.
 
 ### Custom color class
 All custom colors are in `tailwind.config.ts`. Use `vermilion-*`, `gold-*`, `ink-*`, `rice-*`.

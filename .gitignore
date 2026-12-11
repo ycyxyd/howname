@@ -6,3 +6,16 @@ out/
 .env*.local
 *.log
 .DS_Store
+
+# local tooling
+.codegraph/
+.claude/
+*.tsbuildinfo
+next-env.d.ts
+
+# Android build output and machine-specific files
+android/.gradle/
+android/build/
+android/app/build/
+android/capacitor-cordova-android-plugins/build/
+android/local.properties
